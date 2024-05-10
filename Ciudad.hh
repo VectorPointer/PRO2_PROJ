@@ -21,9 +21,9 @@ using namespace std;
 class Ciudad 
 {
 private:
-    map<uint, pair<uint, uint>> inventario;    // id_prod, tengo, necesito
-    uint peso_total;
-    uint volumen_total;
+    map<int, pair<int, int>> inventario;    // id_prod, tengo, necesito
+    int peso_total;
+    int volumen_total;
 
 public:
     // Constructor
@@ -39,21 +39,21 @@ public:
     // Modificador
     void leer_inventario(const CjtProductos& prod);
 
-    void poner_prod(uint id_prod, pair<uint, uint> tengo_necesito, pair<uint, uint> peso_volumen);
-    void modificar_prod(uint id_prod, pair<uint, uint> tengo_necesito, pair<uint, uint> peso_volumen);
-    void quitar_prod(uint id_prod, pair<uint, uint> peso_volumen);
+    void poner_prod(int id_prod, pair<int, int> tengo_necesito, pair<int, int> peso_volumen);
+    void modificar_prod(int id_prod, pair<int, int> tengo_necesito, pair<int, int> peso_volumen);
+    void quitar_prod(int id_prod, pair<int, int> peso_volumen);
 
     // Si cant < 0 vende, si cant > 0 compra
-    void comprar_vender(uint id_prod, int cant, pair<uint, uint> peso_volumen);
+    void comprar_vender(int id_prod, int cant, pair<int, int> peso_volumen);
 
     void comerciar(Ciudad& c, const CjtProductos& prod);
 
     // Consultor
-    bool esta_prod(uint id_prod) const;
-    void consultar_prod(uint id_prod) const;
+    bool esta_prod(int id_prod) const;
+    void consultar_prod(int id_prod) const;
     void escribir_ciudad() const;
     void escribir_pv_total() const;
 
-    pair<uint, uint> tengo_necesito(uint id_prod) const;
+    pair<int, int> tengo_necesito(int id_prod) const;
 };
 #endif

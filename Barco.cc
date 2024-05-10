@@ -1,8 +1,8 @@
 #include "Barco.hh"
 
 Barco::Barco() {
-    pair<uint, uint> comprar;
-    pair<uint, uint> vender;
+    pair<int, int> comprar;
+    pair<int, int> vender;
     cin >> comprar.first >> comprar.second >> vender.first >> vender.second;
     --comprar.first;
     --vender.first;
@@ -17,7 +17,7 @@ void Barco::escribir_barco() const{
     }
 }
 
-void Barco::modificar_barco(pair<uint, uint> comprar, pair<uint, uint> vender, const CjtProductos& prod) {
+void Barco::modificar_barco(pair<int, int> comprar, pair<int, int> vender, const CjtProductos& prod) {
     if (not prod.existe_producto(comprar.first) or not prod.existe_producto(vender.first)) {
         cout << "error: no existe el producto" << endl;
         return;
@@ -30,31 +30,31 @@ void Barco::modificar_barco(pair<uint, uint> comprar, pair<uint, uint> vender, c
     this->vender = vender;
 }
 
-uint Barco::id_comprar() const{
+int Barco::id_comprar() const{
     return comprar.first;
 }
 
-uint Barco::c_comprar() const{
+int Barco::c_comprar() const{
     return comprar.second;
 }
 
-uint Barco::id_vender() const{
+int Barco::id_vender() const{
     return vender.first;
 }
 
-uint Barco::c_vender() const{
+int Barco::c_vender() const{
     return vender.second;
 }
 
-uint Barco::v_size() const{
+int Barco::v_size() const{
     return viajes.size();
 }
 
-void Barco::comp(uint cant) {
+void Barco::comp(int cant) {
     comprar.second -= cant;
 }
 
-void Barco::vend(uint cant) {
+void Barco::vend(int cant) {
     vender.second -= cant;
 }
 

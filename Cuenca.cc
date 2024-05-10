@@ -57,7 +57,7 @@ void Cuenca::leer_inventarios(const CjtProductos& prod) {
     }
 }
 
-void Cuenca::poner_prod(string id_ciudad, uint id_prod, pair<uint, uint> tengo_necesito, const CjtProductos& prod) {
+void Cuenca::poner_prod(string id_ciudad, int id_prod, pair<int, int> tengo_necesito, const CjtProductos& prod) {
     if (not prod.existe_producto(id_prod)) {
         cout << "error: no existe el producto" << endl;
         return;
@@ -70,7 +70,7 @@ void Cuenca::poner_prod(string id_ciudad, uint id_prod, pair<uint, uint> tengo_n
     it->second.Ciudad::poner_prod(id_prod, tengo_necesito, prod.consultar_par(id_prod));
 }
 
-void Cuenca::modificar_prod(string id_ciudad, uint id_prod, pair<uint, uint> tengo_necesito, const CjtProductos& prod) {
+void Cuenca::modificar_prod(string id_ciudad, int id_prod, pair<int, int> tengo_necesito, const CjtProductos& prod) {
     if (not prod.existe_producto(id_prod)) {
         cout << "error: no existe el producto" << endl;
         return;
@@ -80,7 +80,7 @@ void Cuenca::modificar_prod(string id_ciudad, uint id_prod, pair<uint, uint> ten
     it->second.Ciudad::modificar_prod(id_prod, tengo_necesito, prod.consultar_par(id_prod));
 
 }
-void Cuenca::quitar_prod(string id_ciudad, uint id_prod, const CjtProductos& prod) {
+void Cuenca::quitar_prod(string id_ciudad, int id_prod, const CjtProductos& prod) {
     if (not prod.existe_producto(id_prod)) {
         cout << "error: no existe el producto" << endl;
         return;
@@ -93,7 +93,7 @@ void Cuenca::quitar_prod(string id_ciudad, uint id_prod, const CjtProductos& pro
     it->second.Ciudad::quitar_prod(id_prod, prod.consultar_par(id_prod));
 }
 
-void Cuenca::consultar_prod(string id_ciudad, uint id_prod, const CjtProductos& prod) const{
+void Cuenca::consultar_prod(string id_ciudad, int id_prod, const CjtProductos& prod) const{
     if (not prod.existe_producto(id_prod)) {
         cout << "error: no existe el producto" << endl;
         return;
@@ -143,8 +143,8 @@ void Cuenca::red(const BinTree<string>& t, const CjtProductos& prod) {
 }
 
 
-void Cuenca::ciudad_comercia(Ciudad& c, uint id, int& cant, const CjtProductos& prod) {
-    pair<uint, uint> tengo_necesito = c.tengo_necesito(id);
+void Cuenca::ciudad_comercia(Ciudad& c, int id, int& cant, const CjtProductos& prod) {
+    pair<int, int> tengo_necesito = c.tengo_necesito(id);
     int sobra = tengo_necesito.first - tengo_necesito.second;
     if (sobra * cant < 0) {
         int comerciar = min(abs(cant), abs(sobra));
@@ -183,14 +183,14 @@ void Cuenca::hacer_viaje(Barco& b, const CjtProductos& prod) {
 }
 
 // comp_vend = true -> compra, comp_vend = false -> vende
-void Cuenca::barco_comercia(Barco& b, pair<uint, uint> tengo_necesito, bool comp_vend) {
+void Cuenca::barco_comercia(Barco& b, pair<int, int> tengo_necesito, bool comp_vend) {
     int sobra = tengo_necesito.first - tengo_necesito.second;
     if (sobra < 0 and not comp_vend) {
-        uint vender = min(b.c_vender(), uint(abs(sobra)));
+        int vender = min(b.c_vender(), int(abs(sobra)));
         b.vend(vender);
     }
     else if (sobra > 0 and comp_vend) {
-        uint comprar = min(b.c_comprar(), uint(abs(sobra)));
+        int comprar = min(b.c_comprar(), int(abs(sobra)));
         b.comp(comprar);
     }
 }
@@ -198,17 +198,17 @@ void Cuenca::barco_comercia(Barco& b, pair<uint, uint> tengo_necesito, bool comp
 // Pre: todas las ciudades del rio tienen que estar en cjtCiudades
 void Cuenca::calcular_ruta(Barco& b, const BinTree<string>& t) {
     if (b.c_comprar() == 0 and b.c_vender() == 0) return;
-    uint cant_prev = b.c_comprar() + b.c_vender();
+    int cant_prev = b.c_comprar() + b.c_vender();
     // Comercia con el nodo actual
     string id_ciudad = t.value();
     It it = cjtCiudades.find(id_ciudad);
     Ciudad c = it->second;
     if (c.esta_prod(b.id_comprar())) {
-        pair<uint, uint> tengo_necesito = c.tengo_necesito(b.id_comprar());
+        pair<int, int> tengo_necesito = c.tengo_necesito(b.id_comprar());
         barco_comercia(b, tengo_necesito, true);
     }
     if (c.esta_prod(b.id_vender())) {
-        pair<uint, uint> tengo_necesito = c.tengo_necesito(b.id_vender());
+        pair<int, int> tengo_necesito = c.tengo_necesito(b.id_vender());
         barco_comercia(b, tengo_necesito, false);
     }
     

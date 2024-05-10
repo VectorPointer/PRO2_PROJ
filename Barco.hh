@@ -15,8 +15,8 @@ using namespace std;
 class Barco
 {
 private:
-    pair<uint, uint> comprar;     // id, cant
-    pair<uint, uint> vender;      // id, cant
+    pair<int, int> comprar;     // id, cant
+    pair<int, int> vender;      // id, cant
     list<string> viajes;
 
 public:
@@ -25,17 +25,17 @@ public:
 
     // Consultor
     void escribir_barco() const;
-    uint id_comprar() const;
-    uint c_comprar() const;
-    uint id_vender() const;
-    uint c_vender() const;
-    uint v_size() const;
+    int id_comprar() const;
+    int c_comprar() const;
+    int id_vender() const;
+    int c_vender() const;
+    int v_size() const;
     list<string> consultar_viajes() const;
 
     // Modificador
-    void modificar_barco(pair<uint, uint> comprar, pair<uint, uint> vender, const CjtProductos& prod);
-    void comp(uint cant);
-    void vend(uint cant);
+    void modificar_barco(pair<int, int> comprar, pair<int, int> vender, const CjtProductos& prod);
+    void comp(int cant);
+    void vend(int cant);
     void viajar(string id_ciudad);
     void eliminar_viajes();
 };

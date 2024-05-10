@@ -19,7 +19,7 @@ using namespace std;
 class CjtProductos 
 {
 private:
-    vector<pair<uint, uint>> productos;   // peso, volumen
+    vector<pair<int, int>> productos;   // peso, volumen
 
 public:
     // Constructor
@@ -30,18 +30,18 @@ public:
         \pre <em>cierto</em>
         \post El resultado es un producto no inicializado
     */
-    CjtProductos(uint size);
+    CjtProductos(int size);
 
     // Consultor
     void consultar_num() const;
-    void escribir_producto(uint id_prod) const;
-    bool existe_producto(uint id_prod) const;
-    pair<uint, uint> consultar_par(uint id_prod) const;
+    void escribir_producto(int id_prod) const;
+    bool existe_producto(int id_prod) const;
+    pair<int, int> consultar_par(int id_prod) const;
 
     // Modificador
 
     // Se agregan n > 0 productos nuevos
-    void agregar_productos(uint n);
+    void agregar_productos(int n);
 
 };
 #endif
