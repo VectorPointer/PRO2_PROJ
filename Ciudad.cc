@@ -91,14 +91,11 @@ pair<uint, uint> Ciudad::tengo_necesito(uint id_prod) const{
     return it->second;
 }
 
-
 void Ciudad::comprar_vender(uint id_prod, int cant, pair<uint, uint> peso_volumen) {
     inventario[id_prod].first += cant;
     peso_total += cant*peso_volumen.first;
     volumen_total += cant*peso_volumen.second;
 }
-
-
 
 void Ciudad::comerciar(Ciudad& c, const CjtProductos& prod) {
     It it1 = inventario.begin();
@@ -112,23 +109,12 @@ void Ciudad::comerciar(Ciudad& c, const CjtProductos& prod) {
             int sobra1 = it1->second.first - it1->second.second;
             int sobra2 = it2->second.first - it2->second.second;
 
-
             // Uno tiene el otro necesita
             if (sobra1 * sobra2 < 0) {
                 int cant = min(abs(sobra1), abs(sobra2));
                 comprar_vender(id_prod, (sobra1 < 0)? cant : -cant, peso_volumen);
                 c.comprar_vender(id_prod, (sobra2 < 0)? cant: -cant, peso_volumen);
             }
-            /*
-            if (sobra1 < 0 and sobra2 > 0) {
-                comprar_vender(id_prod, cant, peso_volumen);
-                c.comprar_vender(id_prod, -cant, peso_volumen);
-            }
-            else if (sobra1 > 0 and sobra2 < 0) {
-                comprar_vender(id_prod, -cant, peso_volumen);
-                c.comprar_vender(id_prod, cant, peso_volumen);
-            }
-            */
             ++it1;
             ++it2;
         }

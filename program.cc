@@ -107,7 +107,6 @@ int main() {
             string s;
             getline(cin, s);
         }
-        else if (instr == "escribir_rio") cuenca.escribir_rio();
         else {
             cout << "error: instruccion incorrecta" << endl;
         }

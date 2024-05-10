@@ -26,6 +26,9 @@ private:
     BinTree<string> rio;    // id_ciudad
     map<string, Ciudad> cjtCiudades;
 
+    void escribir_rio();
+    void barco_comercia(Barco& b, pair<uint, uint> tengo_necesito, bool comp_vend);
+    void ciudad_comercia(Ciudad& c, uint id, int& cant, const CjtProductos& prod);
 
 public:
     // Constructor
@@ -58,7 +61,4 @@ public:
     void hacer_viaje(Barco& b, const CjtProductos& prod);
     void calcular_ruta(Barco& b, const BinTree<string>& t);
 
-    void escribir_rio();
-    void barco_comercia(Barco& b, pair<uint, uint> tengo_necesito, bool comp_vend);
-    void ciudad_comercia(Ciudad& c, uint id, int& cant, const CjtProductos& prod);
 };
