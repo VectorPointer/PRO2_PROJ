@@ -107,9 +107,6 @@ int main() {
             string s;
             getline(cin, s);
         }
-        else {
-            cout << "error: instruccion incorrecta" << endl;
-        }
         cin >> instr;
     }
 }
