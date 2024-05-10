@@ -1,0 +1,149 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.4"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>My Project: Fichero Fuente Sistema.hh</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">My Project
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.9.4 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search",'Buscar','.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Buscar');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Sistema.hh</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="Sistema_8hh.html">Ir a la documentación de este archivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#ifndef _SISTEMA_</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#define _SISTEMA_</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;<a class="code" href="Organismo_8hh.html">Organismo.hh</a>&quot;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#ifndef NO_DIAGRAM</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;queue&gt;</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment">/*</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment"> * Clase Sistema</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="classSistema.html">   24</a></span><span class="keyword">class </span><a class="code hl_class" href="classSistema.html">Sistema</a> {</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>  <span class="comment">// Descripción: contiene los dos grupos de organismos que están presentes en el</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>  <span class="comment">// sistema y las operaciones necesarias para gestionarlos</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>  <span class="comment">/* Para la buena gestión de un sistema, ésta clase requiere guardar de manera</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="comment">     separada los organismos defensivos y los malignos. Como el número máximo de</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="comment">     ambos no está acotado, usaremos sendas colas, que tendrán que estar ordenadas</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="comment">     crecientemente por orden de identificador, para facilitar las operaciones del</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="comment">     módulo. También será necesario guardar un natural con el identificador que se</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="comment">     le asignará al próximo organismo que entre en el sistema. */</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="classSistema.html#a7311a56f7b8336096ca52a744c4d3804">   40</a></span>  queue&lt;Organismo&gt; <a class="code hl_variable" href="classSistema.html#a7311a56f7b8336096ca52a744c4d3804">def</a>;  </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="classSistema.html#a11fa1af3dde26025dd10b3ac103f426e">   45</a></span>  queue&lt;Organismo&gt; <a class="code hl_variable" href="classSistema.html#a11fa1af3dde26025dd10b3ac103f426e">mal</a>; </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="classSistema.html#a69ba5e2cce55afc2a47d899a1100a42a">   48</a></span>  <span class="keywordtype">int</span> <a class="code hl_variable" href="classSistema.html#a69ba5e2cce55afc2a47d899a1100a42a">id</a>; </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>  <span class="comment">// Constructora</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="comment"></span>  <a class="code hl_function" href="classSistema.html#a815b07845ef6b03247b239333fe75e28">Sistema</a>(); </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>  <span class="comment">// Modificadoras</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classSistema.html#a6522b718fc0701d38c2e2d2c2d2e88a6">anadir_organismo</a>(<a class="code hl_class" href="classOrganismo.html">Organismo</a>&amp; o, <span class="keywordtype">bool</span>&amp; sobrevive);</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span> </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>  <span class="comment">// Entrada / Salida</span></div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span> </div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classSistema.html#ae670549104642dd4664ac8f794b4b1e9">leer</a>(<span class="keywordtype">int</span> N);</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span> </div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classSistema.html#af966ec976e21575590b8380ffbaa57ae">escribir</a>(<span class="keywordtype">bool</span> tipo, <span class="keywordtype">bool</span> estr) <span class="keyword">const</span>; </div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span> </div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span> </div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span><span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classSistema.html#a9123a18225eece5cf29d0d59067ac509">luchas_org_cola</a>(queue&lt;Organismo&gt;&amp; c, <a class="code hl_class" href="classOrganismo.html">Organismo</a>&amp; o, <span class="keywordtype">bool</span>&amp; sobrevive);</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span> </div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span><span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classSistema.html#afaa4f1c2cce4c63faf03ee01265f5320">clear</a>(queue&lt;Organismo&gt;&amp; q);</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span> </div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span><span class="keyword">static</span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classSistema.html#a251ac725ddac0022e4845faec14004ef">recolocar</a>(<span class="keywordtype">int</span> n, queue&lt;Organismo&gt;&amp; c);</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>   </div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span><span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classSistema.html#aa5e14a3c6ccd53bf61020d69e03b136d">escribir_sistema_cola</a>(<span class="keyword">const</span> queue&lt;Organismo&gt;&amp; c, <span class="keywordtype">bool</span> estr);</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>};</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span> </div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span> </div>
+<div class="ttc" id="aOrganismo_8hh_html"><div class="ttname"><a href="Organismo_8hh.html">Organismo.hh</a></div><div class="ttdoc">Especificación de la clase Organismo.</div></div>
+<div class="ttc" id="aclassOrganismo_html"><div class="ttname"><a href="classOrganismo.html">Organismo</a></div><div class="ttdoc">Representa la información y las operaciones asociadas a un organismo.</div><div class="ttdef"><b>Definition:</b> <a href="Organismo_8hh_source.html#l00026">Organismo.hh:26</a></div></div>
+<div class="ttc" id="aclassSistema_html"><div class="ttname"><a href="classSistema.html">Sistema</a></div><div class="ttdoc">Representa el sistema donde se desarrollan los experimentos.</div><div class="ttdef"><b>Definition:</b> <a href="Sistema_8hh_source.html#l00024">Sistema.hh:24</a></div></div>
+<div class="ttc" id="aclassSistema_html_a11fa1af3dde26025dd10b3ac103f426e"><div class="ttname"><a href="classSistema.html#a11fa1af3dde26025dd10b3ac103f426e">Sistema::mal</a></div><div class="ttdeci">queue&lt; Organismo &gt; mal</div><div class="ttdoc">Cola de organismos malignos.</div><div class="ttdef"><b>Definition:</b> <a href="Sistema_8hh_source.html#l00045">Sistema.hh:45</a></div></div>
+<div class="ttc" id="aclassSistema_html_a251ac725ddac0022e4845faec14004ef"><div class="ttname"><a href="classSistema.html#a251ac725ddac0022e4845faec14004ef">Sistema::recolocar</a></div><div class="ttdeci">static void recolocar(int n, queue&lt; Organismo &gt; &amp;c)</div><div class="ttdoc">Pasa los n primeros organismos de una cola al final de ésta, conservando el orden relativo.</div><div class="ttdef"><b>Definition:</b> <a href="Sistema_8cc_source.html#l00088">Sistema.cc:88</a></div></div>
+<div class="ttc" id="aclassSistema_html_a6522b718fc0701d38c2e2d2c2d2e88a6"><div class="ttname"><a href="classSistema.html#a6522b718fc0701d38c2e2d2c2d2e88a6">Sistema::anadir_organismo</a></div><div class="ttdeci">void anadir_organismo(Organismo &amp;o, bool &amp;sobrevive)</div><div class="ttdoc">Modificadora que gestiona el intento de entrada de un organismo en el sistema.</div><div class="ttdef"><b>Definition:</b> <a href="Sistema_8cc_source.html#l00012">Sistema.cc:12</a></div></div>
+<div class="ttc" id="aclassSistema_html_a69ba5e2cce55afc2a47d899a1100a42a"><div class="ttname"><a href="classSistema.html#a69ba5e2cce55afc2a47d899a1100a42a">Sistema::id</a></div><div class="ttdeci">int id</div><div class="ttdoc">Primer número disponible de identificador de organismo.</div><div class="ttdef"><b>Definition:</b> <a href="Sistema_8hh_source.html#l00048">Sistema.hh:48</a></div></div>
+<div class="ttc" id="aclassSistema_html_a7311a56f7b8336096ca52a744c4d3804"><div class="ttname"><a href="classSistema.html#a7311a56f7b8336096ca52a744c4d3804">Sistema::def</a></div><div class="ttdeci">queue&lt; Organismo &gt; def</div><div class="ttdoc">Cola de organismos defensivos.</div><div class="ttdef"><b>Definition:</b> <a href="Sistema_8hh_source.html#l00040">Sistema.hh:40</a></div></div>
+<div class="ttc" id="aclassSistema_html_a815b07845ef6b03247b239333fe75e28"><div class="ttname"><a href="classSistema.html#a815b07845ef6b03247b239333fe75e28">Sistema::Sistema</a></div><div class="ttdeci">Sistema()</div><div class="ttdoc">Creadora por defecto.</div><div class="ttdef"><b>Definition:</b> <a href="Sistema_8cc_source.html#l00007">Sistema.cc:7</a></div></div>
+<div class="ttc" id="aclassSistema_html_a9123a18225eece5cf29d0d59067ac509"><div class="ttname"><a href="classSistema.html#a9123a18225eece5cf29d0d59067ac509">Sistema::luchas_org_cola</a></div><div class="ttdeci">static void luchas_org_cola(queue&lt; Organismo &gt; &amp;c, Organismo &amp;o, bool &amp;sobrevive)</div><div class="ttdoc">Lucha de un organismo contra los organismos de una cola.</div><div class="ttdef"><b>Definition:</b> <a href="Sistema_8cc_source.html#l00029">Sistema.cc:29</a></div></div>
+<div class="ttc" id="aclassSistema_html_aa5e14a3c6ccd53bf61020d69e03b136d"><div class="ttname"><a href="classSistema.html#aa5e14a3c6ccd53bf61020d69e03b136d">Sistema::escribir_sistema_cola</a></div><div class="ttdeci">static void escribir_sistema_cola(const queue&lt; Organismo &gt; &amp;c, bool estr)</div><div class="ttdoc">Operación de escritura de una cola de organismos.</div><div class="ttdef"><b>Definition:</b> <a href="Sistema_8cc_source.html#l00140">Sistema.cc:140</a></div></div>
+<div class="ttc" id="aclassSistema_html_ae670549104642dd4664ac8f794b4b1e9"><div class="ttname"><a href="classSistema.html#ae670549104642dd4664ac8f794b4b1e9">Sistema::leer</a></div><div class="ttdeci">void leer(int N)</div><div class="ttdoc">Operación de lectura.</div><div class="ttdef"><b>Definition:</b> <a href="Sistema_8cc_source.html#l00107">Sistema.cc:107</a></div></div>
+<div class="ttc" id="aclassSistema_html_af966ec976e21575590b8380ffbaa57ae"><div class="ttname"><a href="classSistema.html#af966ec976e21575590b8380ffbaa57ae">Sistema::escribir</a></div><div class="ttdeci">void escribir(bool tipo, bool estr) const</div><div class="ttdoc">Operación de escritura.</div><div class="ttdef"><b>Definition:</b> <a href="Sistema_8cc_source.html#l00130">Sistema.cc:130</a></div></div>
+<div class="ttc" id="aclassSistema_html_afaa4f1c2cce4c63faf03ee01265f5320"><div class="ttname"><a href="classSistema.html#afaa4f1c2cce4c63faf03ee01265f5320">Sistema::clear</a></div><div class="ttdeci">static void clear(queue&lt; Organismo &gt; &amp;q)</div><div class="ttdoc">Elimina todos los elementos de una cola de organismos.</div><div class="ttdef"><b>Definition:</b> <a href="Sistema_8cc_source.html#l00102">Sistema.cc:102</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Generado por&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.4
+</small></address>
+</body>
+</html>

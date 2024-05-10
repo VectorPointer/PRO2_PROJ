@@ -1,0 +1,66 @@
+\hypertarget{Sistema_8hh_source}{}\doxysection{Sistema.\+hh}
+\mbox{\hyperlink{Sistema_8hh}{Ir a la documentación de este archivo.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00001}00001 }
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00005}00005 \textcolor{preprocessor}{\#ifndef \_SISTEMA\_}}
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00006}00006 \textcolor{preprocessor}{\#define \_SISTEMA\_}}
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00007}00007 }
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00008}00008 \textcolor{preprocessor}{\#include "{}\mbox{\hyperlink{Organismo_8hh}{Organismo.hh}}"{}}}
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00009}00009 }
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00010}00010 \textcolor{preprocessor}{\#ifndef NO\_DIAGRAM}}
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00011}00011 \textcolor{preprocessor}{\#include <queue>} }
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00012}00012 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00013}00013 }
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00014}00014 \textcolor{comment}{/*}}
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00015}00015 \textcolor{comment}{ * Clase Sistema}}
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00016}00016 \textcolor{comment}{ */}}
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00017}00017 }
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00024}\mbox{\hyperlink{classSistema}{00024}} \textcolor{keyword}{class }\mbox{\hyperlink{classSistema}{Sistema}} \{}
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00025}00025   \textcolor{comment}{// Descripción: contiene los dos grupos de organismos que están presentes en el}}
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00026}00026   \textcolor{comment}{// sistema y las operaciones necesarias para gestionarlos}}
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00027}00027 }
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00028}00028 \textcolor{keyword}{private}:}
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00029}00029 }
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00030}00030   \textcolor{comment}{/* Para la buena gestión de un sistema, ésta clase requiere guardar de manera}}
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00031}00031 \textcolor{comment}{     separada los organismos defensivos y los malignos. Como el número máximo de}}
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00032}00032 \textcolor{comment}{     ambos no está acotado, usaremos sendas colas, que tendrán que estar ordenadas}}
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00033}00033 \textcolor{comment}{     crecientemente por orden de identificador, para facilitar las operaciones del}}
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00034}00034 \textcolor{comment}{     módulo. También será necesario guardar un natural con el identificador que se}}
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00035}00035 \textcolor{comment}{     le asignará al próximo organismo que entre en el sistema. */}}
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00036}00036 }
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00040}\mbox{\hyperlink{classSistema_a7311a56f7b8336096ca52a744c4d3804}{00040}}   queue<Organismo> \mbox{\hyperlink{classSistema_a7311a56f7b8336096ca52a744c4d3804}{def}};  }
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00041}00041 }
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00045}\mbox{\hyperlink{classSistema_a11fa1af3dde26025dd10b3ac103f426e}{00045}}   queue<Organismo> \mbox{\hyperlink{classSistema_a11fa1af3dde26025dd10b3ac103f426e}{mal}}; }
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00046}00046 }
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00048}\mbox{\hyperlink{classSistema_a69ba5e2cce55afc2a47d899a1100a42a}{00048}}   \textcolor{keywordtype}{int} \mbox{\hyperlink{classSistema_a69ba5e2cce55afc2a47d899a1100a42a}{id}}; }
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00049}00049 }
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00050}00050 \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00051}00051 }
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00052}00052   \textcolor{comment}{// Constructora}}
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00058}00058 \textcolor{comment}{}  \mbox{\hyperlink{classSistema_a815b07845ef6b03247b239333fe75e28}{Sistema}}(); }
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00059}00059 }
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00060}00060   \textcolor{comment}{// Modificadoras}}
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00061}00061 }
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00069}00069   \textcolor{keywordtype}{void} \mbox{\hyperlink{classSistema_a6522b718fc0701d38c2e2d2c2d2e88a6}{anadir\_organismo}}(\mbox{\hyperlink{classOrganismo}{Organismo}}\& o, \textcolor{keywordtype}{bool}\& sobrevive);}
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00070}00070 }
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00071}00071   \textcolor{comment}{// Entrada / Salida}}
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00072}00072 }
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00078}00078   \textcolor{keywordtype}{void} \mbox{\hyperlink{classSistema_ae670549104642dd4664ac8f794b4b1e9}{leer}}(\textcolor{keywordtype}{int} N);}
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00079}00079 }
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00088}00088   \textcolor{keywordtype}{void} \mbox{\hyperlink{classSistema_af966ec976e21575590b8380ffbaa57ae}{escribir}}(\textcolor{keywordtype}{bool} tipo, \textcolor{keywordtype}{bool} estr) \textcolor{keyword}{const}; }
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00089}00089 }
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00090}00090 \textcolor{keyword}{private}:}
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00091}00091 }
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00102}00102 \textcolor{keyword}{static} \textcolor{keywordtype}{void} \mbox{\hyperlink{classSistema_a9123a18225eece5cf29d0d59067ac509}{luchas\_org\_cola}}(queue<Organismo>\& c, \mbox{\hyperlink{classOrganismo}{Organismo}}\& o, \textcolor{keywordtype}{bool}\& sobrevive);}
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00103}00103 }
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00110}00110 \textcolor{keyword}{static} \textcolor{keywordtype}{void} \mbox{\hyperlink{classSistema_afaa4f1c2cce4c63faf03ee01265f5320}{clear}}(queue<Organismo>\& q);}
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00111}00111 }
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00117}00117 \textcolor{keyword}{static}  \textcolor{keywordtype}{void} \mbox{\hyperlink{classSistema_a251ac725ddac0022e4845faec14004ef}{recolocar}}(\textcolor{keywordtype}{int} n, queue<Organismo>\& c);}
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00118}00118    }
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00123}00123 \textcolor{keyword}{static} \textcolor{keywordtype}{void} \mbox{\hyperlink{classSistema_aa5e14a3c6ccd53bf61020d69e03b136d}{escribir\_sistema\_cola}}(\textcolor{keyword}{const} queue<Organismo>\& c, \textcolor{keywordtype}{bool} estr);}
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00124}00124 \};}
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00125}00125 }
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00126}00126 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{\Hypertarget{Sistema_8hh_source_l00127}00127 }
+
+\end{DoxyCode}

@@ -1,0 +1,159 @@
+\hypertarget{Organismo_8cc_source}{}\doxysection{Organismo.\+cc}
+\mbox{\hyperlink{Organismo_8cc}{Ir a la documentación de este archivo.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00001}00001 }
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00005}00005 \textcolor{preprocessor}{\#include "{}\mbox{\hyperlink{Organismo_8hh}{Organismo.hh}}"{}}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00006}00006 }
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00007}00007 \textcolor{comment}{// Sobre la notación de los comentarios:}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00008}00008 \textcolor{comment}{// -\/ hi(a): hijo izquierdo del arbol a}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00009}00009 \textcolor{comment}{// -\/ hd(a): hijo derecho del arbol a  }}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00010}00010 }
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00011}\mbox{\hyperlink{classOrganismo_aa5dbeed205b53c0e555ef2a6456da144}{00011}} \mbox{\hyperlink{classOrganismo_aa5dbeed205b53c0e555ef2a6456da144}{Organismo::Organismo}}() }
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00012}00012 \{}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00013}00013   \textcolor{keywordtype}{id}=0;}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00014}00014   \mbox{\hyperlink{classOrganismo_a85a5d1b9d31fa209d1ed0d596dbbed61}{maligno}}=\textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00015}00015   \mbox{\hyperlink{classOrganismo_abb3e56487a080df544a6ff96e5e42520}{victimas}}=0;}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00016}00016 \}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00017}00017 }
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00018}\mbox{\hyperlink{classOrganismo_ae498385e40b42c4e9b11226befd6e4c6}{00018}} \textcolor{keywordtype}{void} \mbox{\hyperlink{classOrganismo_ae498385e40b42c4e9b11226befd6e4c6}{Organismo::incrementar\_victimas}}() }
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00019}00019 \{}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00020}00020   ++\mbox{\hyperlink{classOrganismo_abb3e56487a080df544a6ff96e5e42520}{victimas}};}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00021}00021 \}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00022}00022 }
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00023}\mbox{\hyperlink{classOrganismo_a4fa50ea637c25ee2b04bd1805ec634dc}{00023}} \textcolor{keywordtype}{void} \mbox{\hyperlink{classOrganismo_a4fa50ea637c25ee2b04bd1805ec634dc}{Organismo::anadir\_id}}(\textcolor{keywordtype}{int} \textcolor{keywordtype}{id}) }
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00024}00024 \{}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00025}00025   this-\/>\textcolor{keywordtype}{id} = \mbox{\hyperlink{classOrganismo_a30be1823d3711fec651a5a4b1dc1cee5}{id}};}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00026}00026 \}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00027}00027 }
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00028}\mbox{\hyperlink{classOrganismo_a688df2e6328b6cd8a7a0e28f449f3f5b}{00028}} \textcolor{keywordtype}{int} \mbox{\hyperlink{classOrganismo_a688df2e6328b6cd8a7a0e28f449f3f5b}{Organismo::lucha\_organismos}}(\textcolor{keyword}{const} \mbox{\hyperlink{classOrganismo}{Organismo}}\& o2)\textcolor{keyword}{ const }}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00029}00029 \textcolor{keyword}{}\{}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00030}00030   \textcolor{comment}{// Ésta es la operación más importante del módulo. Dados dos organismos, hay}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00031}00031   \textcolor{comment}{// que decidir primero si van a luchar de verdad o no, es decir, si sus}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00032}00032   \textcolor{comment}{// estructuras celulares son simétricas o no. Por eso, introducimos la}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00033}00033   \textcolor{comment}{// operación auxiliar "{}simetricos"{} en la parte privada.  Notad que en la}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00034}00034   \textcolor{comment}{// cabecera de la operación "{}simetricos"{} decimos que los parámetros han de}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00035}00035   \textcolor{comment}{// ser árboles de Celula, pero la operación es independiente del tipo de los}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00036}00036   \textcolor{comment}{// elementos del árbol, ya que éstos nunca se llegan a consultar.  Asímismo,}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00037}00037   \textcolor{comment}{// debemos disponer de otra operación que aplique las luchas de las células}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00038}00038   \textcolor{comment}{// de dos árboles, sabiendo que son simétricos. Aquí sí es relevante el}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00039}00039   \textcolor{comment}{// hecho de que los árboles sean de células. Esta nueva operación privada se}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00040}00040   \textcolor{comment}{// llama "{}lucha\_arboles"{}.}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00041}00041 }
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00042}00042   \textcolor{keywordtype}{int} n;}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00043}00043   \textcolor{keywordflow}{if} (\mbox{\hyperlink{classOrganismo_ab23431106c600e47b6666b5136b1355a}{simetricos}}(\mbox{\hyperlink{classOrganismo_a61023138644fc72610fc99189d3ba2ff}{celulas}}, o2.\mbox{\hyperlink{classOrganismo_a61023138644fc72610fc99189d3ba2ff}{celulas}})) \{      }
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00044}00044     pair<int, int> m = \mbox{\hyperlink{classOrganismo_ade19332be2c0113505ec49cc03b4e9a8}{lucha\_arboles}}(\mbox{\hyperlink{classOrganismo_a61023138644fc72610fc99189d3ba2ff}{celulas}}, o2.\mbox{\hyperlink{classOrganismo_a61023138644fc72610fc99189d3ba2ff}{celulas}});}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00045}00045     \textcolor{keywordflow}{if} (m.first == m.second) n = 0;}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00046}00046     \textcolor{keywordflow}{else} \textcolor{keywordflow}{if} (m.first < m.second) n = 1;}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00047}00047     \textcolor{keywordflow}{else} n = 2; \textcolor{comment}{// m.first > m.second}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00048}00048   \}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00049}00049   \textcolor{keywordflow}{else} n = 3;}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00050}00050   \textcolor{keywordflow}{return} n;}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00051}00051 \}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00052}00052 }
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00053}\mbox{\hyperlink{classOrganismo_ab23431106c600e47b6666b5136b1355a}{00053}} \textcolor{keywordtype}{bool} \mbox{\hyperlink{classOrganismo_ab23431106c600e47b6666b5136b1355a}{Organismo::simetricos}}(\textcolor{keyword}{const} BinTree<Celula>\& a1, \textcolor{keyword}{const} BinTree<Celula>\& a2)}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00054}00054 \{}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00055}00055   \textcolor{keywordtype}{bool} b;}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00056}00056   \textcolor{keywordflow}{if} (a1.empty() or a2.empty()) b = a1.empty() and a2.empty();}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00057}00057   \textcolor{keywordflow}{else} \{}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00058}00058     b=\mbox{\hyperlink{classOrganismo_ab23431106c600e47b6666b5136b1355a}{simetricos}}(a1.left(),a2.right());}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00059}00059     \textcolor{comment}{// HI1: b indica si hi(A1) y hd(A2) son simétricos}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00060}00060     \textcolor{keywordflow}{if} (b) \{ b=\mbox{\hyperlink{classOrganismo_ab23431106c600e47b6666b5136b1355a}{simetricos}}(a2.left(),a1.right());}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00061}00061              \textcolor{comment}{// HI2: b indica si hd(A1) y hi(A2) son simétricos}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00062}00062     \}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00063}00063   \}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00064}00064   \textcolor{keywordflow}{return} b;}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00065}00065 \}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00066}00066 }
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00067}\mbox{\hyperlink{classOrganismo_ade19332be2c0113505ec49cc03b4e9a8}{00067}} pair<int,int> \mbox{\hyperlink{classOrganismo_ade19332be2c0113505ec49cc03b4e9a8}{Organismo::lucha\_arboles}}(\textcolor{keyword}{const} BinTree<Celula>\& a1, \textcolor{keyword}{const} BinTree<Celula>\& a2)}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00068}00068 \{}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00069}00069   pair<int,int> n;}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00070}00070 }
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00071}00071   \textcolor{keywordflow}{if} (a1.empty()) \{}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00072}00072     n.first = 0; }
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00073}00073     n.second = 0;}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00074}00074   \}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00075}00075   \textcolor{keywordflow}{else} \{}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00076}00076     \textcolor{keywordtype}{int} nraiz = a1.value().lucha\_celulas(a2.value());}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00077}00077     n.first = 0; }
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00078}00078     \textcolor{keywordflow}{if} (nraiz == 1) ++n.first;}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00079}00079     n.second = 0;}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00080}00080     \textcolor{keywordflow}{if} (nraiz == 2) ++n.second;}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00081}00081     pair<int,int> na = \mbox{\hyperlink{classOrganismo_ade19332be2c0113505ec49cc03b4e9a8}{lucha\_arboles}}(a1.left(),a2.right());\textcolor{comment}{//fe1, fd2);}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00082}00082     \textcolor{comment}{//       HI1: na.first = número de células de hi(A1) que vencen a su }}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00083}00083     \textcolor{comment}{//                       correspondiente en hd(A2);}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00084}00084     \textcolor{comment}{//            na.second = número de células de hd(A2) que vencen a su }}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00085}00085     \textcolor{comment}{//                        correspondiente en hi(A1)}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00086}00086     pair<int,int> nb = \mbox{\hyperlink{classOrganismo_ade19332be2c0113505ec49cc03b4e9a8}{lucha\_arboles}}(a2.left(),a1.right());\textcolor{comment}{//fd1, fe2);}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00087}00087     \textcolor{comment}{//       HI2: nb.first = número de células de hd(A1) que vencen a su }}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00088}00088     \textcolor{comment}{//                       correspondiente en hi(A2);}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00089}00089     \textcolor{comment}{//            nb.second = número de células de hi(A2) que vencen a su }}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00090}00090     \textcolor{comment}{//                        correspondiente en hd(A1)}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00091}00091     n.first += na.first + nb.first;}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00092}00092     n.second += nb.second + na.second;}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00093}00093   \}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00094}00094   \textcolor{keywordflow}{return} n;}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00095}00095 \}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00096}00096 }
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00097}\mbox{\hyperlink{classOrganismo_aa69aa3655cef666ce902c1eb9c8e1843}{00097}} \textcolor{keywordtype}{bool} \mbox{\hyperlink{classOrganismo_aa69aa3655cef666ce902c1eb9c8e1843}{Organismo::es\_maligno}}()\textcolor{keyword}{ const }}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00098}00098 \textcolor{keyword}{}\{}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00099}00099   \textcolor{comment}{// Devuelve el valor del campo "{}maligno"{} del organismo correspondiente.}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00100}00100   \textcolor{keywordflow}{return} \mbox{\hyperlink{classOrganismo_a85a5d1b9d31fa209d1ed0d596dbbed61}{maligno}};}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00101}00101 \}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00102}00102 }
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00103}\mbox{\hyperlink{classOrganismo_a67b5eb103c0fafc294e5068fee57513c}{00103}} \textcolor{keywordtype}{int} \mbox{\hyperlink{classOrganismo_a67b5eb103c0fafc294e5068fee57513c}{Organismo::num\_victimas}}()\textcolor{keyword}{ const }}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00104}00104 \textcolor{keyword}{}\{}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00105}00105   \textcolor{comment}{// Devuelve el valor del campo "{}victimas"{} del organismo correspondiente.}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00106}00106   \textcolor{keywordflow}{return} \mbox{\hyperlink{classOrganismo_abb3e56487a080df544a6ff96e5e42520}{victimas}};}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00107}00107 \}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00108}00108 }
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00109}\mbox{\hyperlink{classOrganismo_a189d611401e25f603103c420d0b62e23}{00109}} \textcolor{keywordtype}{void} \mbox{\hyperlink{classOrganismo_a189d611401e25f603103c420d0b62e23}{Organismo::leer}}(\textcolor{keywordtype}{int} N) }
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00110}00110 \{}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00111}00111   \textcolor{comment}{// Esta operación simplemente lee la estructura celular del organismo e}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00112}00112   \textcolor{comment}{// inicializa el recuento de víctimas. Un árbol de células se lee igual que}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00113}00113   \textcolor{comment}{// un árbol de enteros. Suponemos que contamos con una marca de tipo Celula}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00114}00114   \textcolor{comment}{// para indicar que llegamos a un árbol vacío.}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00115}00115 }
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00116}00116   \textcolor{keywordflow}{if} (N<=0) \textcolor{keywordflow}{throw} PRO2Excepcio(\textcolor{stringliteral}{"{}Las celulas del organismo han de tener N parametros (N>0)"{}});}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00117}00117 }
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00118}00118   \mbox{\hyperlink{classOrganismo_aa0ce27fb61041a40546fbd062efe84e7}{leer\_arbol\_celulas}}(N, \mbox{\hyperlink{classOrganismo_a61023138644fc72610fc99189d3ba2ff}{celulas}});}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00119}00119   \mbox{\hyperlink{classOrganismo_a85a5d1b9d31fa209d1ed0d596dbbed61}{maligno}} = readbool();}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00120}00120   \mbox{\hyperlink{classOrganismo_abb3e56487a080df544a6ff96e5e42520}{victimas}} = 0;}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00121}00121 \}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00122}00122 }
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00123}\mbox{\hyperlink{classOrganismo_aa0ce27fb61041a40546fbd062efe84e7}{00123}} \textcolor{keywordtype}{void} \mbox{\hyperlink{classOrganismo_aa0ce27fb61041a40546fbd062efe84e7}{Organismo::leer\_arbol\_celulas}}(\textcolor{keywordtype}{int} N, BinTree<Celula>\& a) }
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00124}00124 \{}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00125}00125   BinTree<Celula> a1, a2;}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00126}00126   \mbox{\hyperlink{classCelula}{Celula}} c;}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00127}00127   c.\mbox{\hyperlink{classCelula_a5124ea0c0da24dfc295dcc428652ee43}{leer}}(N);}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00128}00128   \textcolor{keywordflow}{if} (not c.\mbox{\hyperlink{classCelula_a5df4eb2a36c5b638bc20df133b00e53d}{es\_vacia}}()) \{}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00129}00129     \mbox{\hyperlink{classOrganismo_aa0ce27fb61041a40546fbd062efe84e7}{leer\_arbol\_celulas}}(N, a1);}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00130}00130     \mbox{\hyperlink{classOrganismo_aa0ce27fb61041a40546fbd062efe84e7}{leer\_arbol\_celulas}}(N, a2);}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00131}00131     a=BinTree<Celula>(c, a1, a2);}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00132}00132   \}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00133}00133 \}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00134}00134 }
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00135}\mbox{\hyperlink{classOrganismo_a976d558a4378dd8d186b9071f77b0d9a}{00135}} \textcolor{keywordtype}{void} \mbox{\hyperlink{classOrganismo_a976d558a4378dd8d186b9071f77b0d9a}{Organismo::escribir}}(\textcolor{keywordtype}{bool} estr)\textcolor{keyword}{ const}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00136}00136 \textcolor{keyword}{}\{}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00137}00137   \textcolor{comment}{// Escribimos los campos del organismo.  Un árbol de células se escribe}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00138}00138   \textcolor{comment}{// igual que un árbol de enteros, suponiendo que (como es el caso) exista}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00139}00139   \textcolor{comment}{// una operación para escribir células.}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00140}00140   cout << \textcolor{keywordtype}{id} << \textcolor{stringliteral}{"{} "{}} << \mbox{\hyperlink{classOrganismo_abb3e56487a080df544a6ff96e5e42520}{victimas}};}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00141}00141   \textcolor{keywordflow}{if} (estr) \{}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00142}00142     \mbox{\hyperlink{classOrganismo_a5ab26bf4286897ed99ebda39859bbf32}{escribir\_arbol\_celulas\_id}}(\mbox{\hyperlink{classOrganismo_a61023138644fc72610fc99189d3ba2ff}{celulas}});}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00143}00143   \}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00144}00144   cout << endl;}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00145}00145 \}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00146}00146 }
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00147}\mbox{\hyperlink{classOrganismo_a5ab26bf4286897ed99ebda39859bbf32}{00147}} \textcolor{keywordtype}{void} \mbox{\hyperlink{classOrganismo_a5ab26bf4286897ed99ebda39859bbf32}{Organismo::escribir\_arbol\_celulas\_id}}(\textcolor{keyword}{const} BinTree<Celula>\& a)}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00148}00148 \{}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00149}00149   \textcolor{keywordflow}{if} (not a.empty()) \{}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00150}00150     \textcolor{comment}{//Celula aux = a.value();}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00151}00151     \mbox{\hyperlink{classOrganismo_a5ab26bf4286897ed99ebda39859bbf32}{escribir\_arbol\_celulas\_id}}(a.left());}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00152}00152     cout << \textcolor{stringliteral}{"{} "{}};}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00153}00153     a.value().escribir();}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00154}00154     \mbox{\hyperlink{classOrganismo_a5ab26bf4286897ed99ebda39859bbf32}{escribir\_arbol\_celulas\_id}}(a.right());}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00155}00155   \}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00156}00156 \}}
+\DoxyCodeLine{\Hypertarget{Organismo_8cc_source_l00157}00157 }
+
+\end{DoxyCode}

@@ -1,0 +1,33 @@
+#include "CjtProductos.hh"
+
+CjtProductos::CjtProductos(uint size) {
+    agregar_productos(size);
+}
+
+void CjtProductos::consultar_num() const{
+    cout << productos.size() << endl;
+}
+
+void CjtProductos::agregar_productos(uint n) {
+    for (int i = 0; i < n; ++i) {
+        uint peso, volumen;
+        cin >> peso >> volumen;
+        productos.push_back(make_pair(peso, volumen));
+    }
+}
+
+void CjtProductos::escribir_producto(uint id_prod) const{
+    if (not existe_producto(id_prod)) {
+        cout << "error: no existe el producto" << endl;
+        return;
+    }
+    cout << id_prod + 1 << ' ' << productos[id_prod].first << ' ' << productos[id_prod].second << endl;
+}
+
+bool CjtProductos::existe_producto(uint id_prod) const{
+    return id_prod < productos.size();
+}
+
+pair<uint, uint> CjtProductos::consultar_par(uint id_prod) const {
+    return productos[id_prod];
+}
