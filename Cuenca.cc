@@ -198,7 +198,7 @@ void Cuenca::barco_comercia(Barco& b, pair<uint, uint> tengo_necesito, bool comp
 // Pre: todas las ciudades del rio tienen que estar en cjtCiudades
 void Cuenca::calcular_ruta(Barco& b, const BinTree<string>& t) {
     if (b.c_comprar() == 0 and b.c_vender() == 0) return;
-    //int cant_prev = b.c_comprar() + b.c_vender();
+    uint cant_prev = b.c_comprar() + b.c_vender();
     // Comercia con el nodo actual
     string id_ciudad = t.value();
     It it = cjtCiudades.find(id_ciudad);
@@ -212,8 +212,7 @@ void Cuenca::calcular_ruta(Barco& b, const BinTree<string>& t) {
         barco_comercia(b, tengo_necesito, false);
     }
     
-    //if (b.c_comprar() + b.c_vender() < cant_prev) b.viajar(id_ciudad);
-    b.viajar(id_ciudad);
+    if (b.c_comprar() + b.c_vender() < cant_prev) b.viajar(id_ciudad);
 
     // Viajar a la siguente cuidad
     if (t.left().empty() and t.right().empty()) return;
