@@ -113,6 +113,10 @@ void Cuenca::comerciar(string id_ciudad1, string id_ciudad2, const CjtProductos&
         cout << "error: no existe la ciudad" << endl;
         return;
     }
+    if (it1->first == it2->first) {
+        cout << "error: ciudad repetida" << endl;
+        return;
+    }
     it1->second.comerciar(it2->second, prod);
 }
 
