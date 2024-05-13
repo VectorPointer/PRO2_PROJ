@@ -34,7 +34,6 @@ public:
     // Constructor
     Cuenca();
 
-
     // Consultor
 
     /** @brief Escribe el contenido de una ciudad
@@ -59,6 +58,6 @@ public:
     void redistribuir(const CjtProductos& prod);
     void red(const BinTree<string>& t, const CjtProductos& prod);
     void hacer_viaje(Barco& b, const CjtProductos& prod);
-    void calcular_ruta(Barco& b, const BinTree<string>& t);
+    list<string> calcular_ruta(Barco& b, const BinTree<string>& t);
 
 };

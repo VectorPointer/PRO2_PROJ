@@ -8,7 +8,6 @@
 #include "CjtProductos.hh"
 #include <iostream>
 #include <list>
-#include <string>
 
 using namespace std;
 
