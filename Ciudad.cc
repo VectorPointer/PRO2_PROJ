@@ -17,11 +17,16 @@ void Ciudad::leer_inventario(const CjtProductos& prod) {
         --id_prod;
         int tengo, necesito;
         cin >> tengo >> necesito;
-        pair<int, int> tengo_necesito = make_pair(tengo, necesito);
-        pair<int, int> peso_volumen = prod.consultar_par(id_prod);
-        inventario[id_prod] = tengo_necesito;
-        peso_total += tengo_necesito.first*peso_volumen.first;
-        volumen_total += tengo_necesito.first*peso_volumen.second;
+        if (not prod.existe_producto(id_prod)) {
+            cout << "error: no existe el producto" << endl;
+        }
+        else {
+            pair<int, int> tengo_necesito = make_pair(tengo, necesito);
+            pair<int, int> peso_volumen = prod.consultar_par(id_prod);
+            inventario[id_prod] = tengo_necesito;
+            peso_total += tengo_necesito.first*peso_volumen.first;
+            volumen_total += tengo_necesito.first*peso_volumen.second;
+        }
     }
 }
 
@@ -113,7 +118,7 @@ void Ciudad::comerciar(Ciudad& c, const CjtProductos& prod) {
             if (sobra1 * sobra2 < 0) {
                 int cant = min(abs(sobra1), abs(sobra2));
                 comprar_vender(id_prod, (sobra1 < 0)? cant : -cant, peso_volumen);
-                c.comprar_vender(id_prod, (sobra2 < 0)? cant: -cant, peso_volumen);
+                c.comprar_vender(id_prod, (sobra1 > 0)? cant: -cant, peso_volumen);
             }
             ++it1;
             ++it2;

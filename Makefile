@@ -21,3 +21,6 @@ program.o: Cuenca.o
 clean:
 	rm -f *.o
 	rm -f program.exe
+
+practica.tar: Barco.cc Barco.hh Ciudad.cc Ciudad.hh CjtProductos.cc CjtProductos.hh Cuenca.cc Cuenca.hh program.cc Makefile
+	tar -cvf practica.tar Barco.cc Barco.hh Ciudad.cc Ciudad.hh CjtProductos.cc CjtProductos.hh Cuenca.cc Cuenca.hh program.cc Makefile

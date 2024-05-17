@@ -7,19 +7,23 @@ Cuenca::Cuenca() {
     leer_rio();
 }
 
-BinTree<string> Cuenca::lr() {
+void Cuenca::lr(BinTree<string>& t) {
     string s;
     cin >> s;
-    if (s == "#") return BinTree<string>();
+    if (s == "#") return;
     cjtCiudades[s];
-    BinTree<string> left = lr();
-    BinTree<string> right = lr();
-    return BinTree<string>(s, left, right);
+    BinTree<string> left;
+    lr(left);
+    BinTree<string> right;
+    lr(right);
+    t = BinTree<string>(s, left, right);
 }
 
 void Cuenca::leer_rio() {
     cjtCiudades.clear();
-    rio = lr();
+    BinTree<string> t;
+    lr(t);
+    rio = t;
 }
 
 void Cuenca::escribir_ciudad(string id_ciudad) const{
@@ -31,18 +35,15 @@ void Cuenca::escribir_ciudad(string id_ciudad) const{
     it->second.Ciudad::escribir_ciudad();
 }
 
-void eliminar_basura() {
-    int n;
-    cin >> n;
-    int basura;
-    for (int i = 0; i < n*3; ++i) cin >> basura;
-}
-
 void Cuenca::leer_inventario(string id_ciudad, const CjtProductos& prod) {
     It it = cjtCiudades.find(id_ciudad);
     if (it == cjtCiudades.end()) {
         cout << "error: no existe la ciudad" << endl;
-        eliminar_basura();
+        // elimina basura
+        int n;
+        cin >> n;
+        int basura;
+        for (int i = 0; i < n*3; ++i) cin >> basura;
         return;
     }
     it->second.Ciudad::leer_inventario(prod);
@@ -117,38 +118,44 @@ void Cuenca::comerciar(string id_ciudad1, string id_ciudad2, const CjtProductos&
         cout << "error: ciudad repetida" << endl;
         return;
     }
-    it1->second.comerciar(it2->second, prod);
+    it1->second.Ciudad::comerciar(it2->second, prod);
 }
 
 void Cuenca::redistribuir(const CjtProductos& prod) {
-    red(rio, prod);
+    if (rio.empty()) return;
+    It it = cjtCiudades.find(rio.value());
+    red(rio, prod, it->second);
 }
 
-void Cuenca::red(const BinTree<string>& t, const CjtProductos& prod) {
+void Cuenca::red(const BinTree<string>& t, const CjtProductos& prod, Ciudad& c) {
     if (t.left().empty() and t.right().empty()) return;
-    if (t.left().empty()) {
-        comerciar(t.value(), t.right().value(), prod);
-        red(t.right(), prod);
-    }
     if (t.right().empty()) {
-        comerciar(t.value(), t.left().value(), prod);
-        red(t.left(), prod);
+        It it = cjtCiudades.find(t.left().value());
+        c.Ciudad::comerciar(it->second, prod);
+        red(t.left(), prod, it->second);
+    }
+    else if (t.left().empty()) {
+        It it = cjtCiudades.find(t.right().value());
+        c.Ciudad::comerciar(it->second, prod);
+        red(t.right(), prod, it->second);
     }
     else {
-        comerciar(t.value(), t.left().value(), prod);
-        comerciar(t.value(), t.right().value(), prod);
-        red(t.left(), prod);
-        red(t.right(), prod);
+        It it1 = cjtCiudades.find(t.left().value());
+        It it2 = cjtCiudades.find(t.right().value());
+        c.Ciudad::comerciar(it1->second, prod);
+        c.Ciudad::comerciar(it2->second, prod);
+        red(t.left(), prod, it1->second);
+        red(t.right(), prod, it2->second);
     }
 }
 
-
-void Cuenca::ciudad_comercia(Ciudad& c, int id, int& cant, const CjtProductos& prod) {
+// comprar_vender == true -> compra, comprar_vender == false -> vende
+void Cuenca::ciudad_comercia(Ciudad& c, int id, int& cant, const CjtProductos& prod, bool comprar_vender) {
     pair<int, int> tengo_necesito = c.tengo_necesito(id);
     int sobra = tengo_necesito.first - tengo_necesito.second;
-    if (sobra * cant < 0) {
+    if ((sobra < 0 and not comprar_vender) or (sobra > 0 and comprar_vender)) {
         int comerciar = min(abs(cant), abs(sobra));
-        if (cant < 0) comerciar = -comerciar;
+        if (comprar_vender) comerciar = -comerciar;
         cant -= comerciar;
         c.Ciudad::comprar_vender(id, comerciar, prod.consultar_par(id));
     }
@@ -156,23 +163,29 @@ void Cuenca::ciudad_comercia(Ciudad& c, int id, int& cant, const CjtProductos& p
 
 // Pre: todas las ciudades del rio deben estar en cjtCiudades
 void Cuenca::hacer_viaje(Barco& b, const CjtProductos& prod) {
+    if (rio.empty()) {
+        cout << 0 << endl;
+        return;
+    }
     // Devuelve la lista de ciudades por las que comercia
     Barco b_aux = b;
-    list<string> l = calcular_ruta(b_aux, rio);
+    list<string> l;
+    int size = -1;
+    calcular_ruta(b_aux, rio, l, size, 0);
     cout << b.c_comprar() + b.c_vender() - (b_aux.c_comprar() + b_aux.c_vender()) << endl;
     // añade la ultima ciudad a la lista de viajes
     if (not l.empty()) b.viajar(l.back());
     // necesario para la funcion ciudad_comerciar ya que incluye c.comprar_vender()
-    int c_comprar = -b.c_comprar();
+    int c_comprar = b.c_comprar();
     int c_vender = b.c_vender();
     for (list<string>::iterator it = l.begin(); it != l.end(); ++it) {
         string id_ciudad = *it;
         It mit = cjtCiudades.find(id_ciudad);
         if (mit->second.esta_prod(b.id_comprar())) {
-            ciudad_comercia(mit->second, b.id_comprar(), c_comprar, prod);
+            ciudad_comercia(mit->second, b.id_comprar(), c_comprar, prod, true);
         }
         if (mit->second.esta_prod(b.id_vender())) {
-            ciudad_comercia(mit->second, b.id_vender(), c_vender, prod);
+            ciudad_comercia(mit->second, b.id_vender(), c_vender, prod, false);
         }
     }
 }
@@ -181,19 +194,23 @@ void Cuenca::hacer_viaje(Barco& b, const CjtProductos& prod) {
 void Cuenca::barco_comercia(Barco& b, pair<int, int> tengo_necesito, bool comp_vend) {
     int sobra = tengo_necesito.first - tengo_necesito.second;
     if (sobra < 0 and not comp_vend) {
-        int vender = min(b.c_vender(), int(abs(sobra)));
+        int vender = min(b.c_vender(), abs(sobra));
         b.vend(vender);
     }
     else if (sobra > 0 and comp_vend) {
-        int comprar = min(b.c_comprar(), int(abs(sobra)));
+        int comprar = min(b.c_comprar(), abs(sobra));
         b.comp(comprar);
     }
 }
 
 // Pre: todas las ciudades del rio tienen que estar en cjtCiudades
 // Post: devuelve una lista de todas las ciudades en las que comercia
-list<string> Cuenca::calcular_ruta(Barco& b, const BinTree<string>& t) {
-    if (b.c_comprar() == 0 and b.c_vender() == 0) return list<string>();
+void Cuenca::calcular_ruta(Barco& b, const BinTree<string>& t, list<string>& l, int& p_sold_out, int p_nodo) {
+    if (b.c_comprar() == 0 and b.c_vender() == 0) {
+        p_sold_out = p_nodo;
+        return;
+    }
+    if (p_sold_out != -1 and p_sold_out <= p_nodo) return;
     int cant_prev = b.c_comprar() + b.c_vender();
     // Comercia con el nodo actual
     string id_ciudad = t.value();
@@ -206,37 +223,37 @@ list<string> Cuenca::calcular_ruta(Barco& b, const BinTree<string>& t) {
         pair<int, int> tengo_necesito = it->second.tengo_necesito(b.id_vender());
         barco_comercia(b, tengo_necesito, false);
     }
-    list<string> result;
-    if (b.c_comprar() + b.c_vender() < cant_prev) result.push_back(id_ciudad);
 
+    if (b.c_comprar() + b.c_vender() < cant_prev) l.push_back(id_ciudad);
+    
     // Viajar a la siguente cuidad
-    if (t.left().empty() and t.right().empty()) return result;
-    if (t.left().empty()) {
-        list<string> l = calcular_ruta(b, t.right());
-        result.splice(result.end(), l);
+    if (t.left().empty() and t.right().empty()) return;
+    if (t.right().empty()) {
+        calcular_ruta(b, t.left(), l, p_sold_out, ++p_nodo);
     }
-    else if (t.right().empty()) {
-        list<string> l = calcular_ruta(b, t.left());
-        result.splice(result.end(), l);
+    else if (t.left().empty()) {
+        calcular_ruta(b, t.right(), l, p_sold_out, ++p_nodo);
     }
     else {
         Barco b1 = b;
-        list<string> l1 = calcular_ruta(b, t.right());
-        list<string> l2 = calcular_ruta(b1, t.left());
-        // Cantidad no comerciada
-        int total1 = b.c_comprar() + b.c_vender();
-        int total2 = b1.c_comprar() + b1.c_vender();
+        list<string> l1 = l;
+        int p_nodo1 = p_nodo;
+        calcular_ruta(b, t.left(), l, p_sold_out, ++p_nodo);
+        calcular_ruta(b1, t.right(), l1, p_sold_out, ++p_nodo1);
         
-        if (total1 <= total2) result.splice(result.end(), l1);
-        else {
-            result.splice(result.end(), l2);
+        // Cantidad comerciada
+        int vendido1 = cant_prev - (b.c_comprar() + b.c_vender());
+        int vendido2 = cant_prev - (b1.c_comprar() + b1.c_vender());
+        
+        if (vendido1 < vendido2 or (vendido1 == vendido2 and p_nodo > p_nodo1)) {
+            l = l1;
             b = b1;
+            p_nodo = p_nodo1;
         }
-
     }
-    return result;
 }
 
 void Cuenca::escribir_rio() {
+    rio.setOutputFormat(BinTree<string>::VISUALFORMAT);
     cout << rio << endl;
 }

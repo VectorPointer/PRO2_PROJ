@@ -25,7 +25,7 @@ void CjtProductos::escribir_producto(int id_prod) const{
 }
 
 bool CjtProductos::existe_producto(int id_prod) const{
-    return id_prod < productos.size();
+    return id_prod < productos.size() and id_prod >= 0;
 }
 
 pair<int, int> CjtProductos::consultar_par(int id_prod) const {
