@@ -129,23 +129,15 @@ void Cuenca::redistribuir(const CjtProductos& prod) {
 
 void Cuenca::red(const BinTree<string>& t, const CjtProductos& prod, Ciudad& c) {
     if (t.left().empty() and t.right().empty()) return;
-    if (t.right().empty()) {
+    if (not t.left().empty()) {
         It it = cjtCiudades.find(t.left().value());
         c.Ciudad::comerciar(it->second, prod);
         red(t.left(), prod, it->second);
     }
-    else if (t.left().empty()) {
+    if (not t.right().empty()) {
         It it = cjtCiudades.find(t.right().value());
         c.Ciudad::comerciar(it->second, prod);
         red(t.right(), prod, it->second);
-    }
-    else {
-        It it1 = cjtCiudades.find(t.left().value());
-        It it2 = cjtCiudades.find(t.right().value());
-        c.Ciudad::comerciar(it1->second, prod);
-        c.Ciudad::comerciar(it2->second, prod);
-        red(t.left(), prod, it1->second);
-        red(t.right(), prod, it2->second);
     }
 }
 
@@ -208,6 +200,7 @@ void Cuenca::barco_comercia(Barco& b, pair<int, int> tengo_necesito, bool comp_v
 // Pre: todas las ciudades del rio tienen que estar en cjtCiudades
 // Post: devuelve una lista de todas las ciudades en las que comercia
 void Cuenca::calcular_ruta(Barco& b, const BinTree<string>& t, list<string>& l, int& p_sold_out, int& p_nodo, bool& vende) {
+    if (t.empty()) return;
     if (b.c_comprar() == 0 and b.c_vender() == 0) {
         p_sold_out = p_nodo;
         return;
@@ -225,48 +218,33 @@ void Cuenca::calcular_ruta(Barco& b, const BinTree<string>& t, list<string>& l, 
         pair<int, int> tengo_necesito = it->second.tengo_necesito(b.id_vender());
         barco_comercia(b, tengo_necesito, false);
     }
-
-    if (b.c_comprar() + b.c_vender() < cant_prev) {
+    int cant = b.c_comprar() + b.c_vender();
+    if (cant < cant_prev) {
         l.push_back(id_ciudad);
         vende = true;
     }
     
     ++p_nodo;
     // Viajar a la siguente cuidad
-    if (t.left().empty() and t.right().empty()) return;
-    if (t.right().empty()) {
-        int p_prev = p_nodo;
-        bool v = false;
-        calcular_ruta(b, t.left(), l, p_sold_out, p_nodo, v);
-        if (not v) p_nodo = p_prev;
-    }
-    else if (t.left().empty()) {
-        int p_prev = p_nodo;
-        bool v = false;
-        calcular_ruta(b, t.right(), l, p_sold_out, p_nodo, v);
-        if (not v) p_nodo = p_prev;
-    }
-    else {
-        Barco b1 = b;
-        list<string> l1 = l;
-        int p_nodo1 = p_nodo;
-        int p_prev = p_nodo;
-        bool v = false;
-        bool v1 = false;
-        calcular_ruta(b, t.left(), l, p_sold_out, p_nodo, v);
-        calcular_ruta(b1, t.right(), l1, p_sold_out, p_nodo1, v1);
-        if (not v) p_nodo = p_prev;
-        if (not v1) p_nodo1 = p_prev;
+    Barco b1 = b;
+    list<string> l1 = l;
+    int p_nodo1 = p_nodo;
+    int p_prev = p_nodo;
+    bool v = false;
+    bool v1 = false;
+    calcular_ruta(b, t.left(), l, p_sold_out, p_nodo, v);
+    calcular_ruta(b1, t.right(), l1, p_sold_out, p_nodo1, v1);
+    if (not v) p_nodo = p_prev;
+    if (not v1) p_nodo1 = p_prev;
 
-        // Cantidad comerciada
-        int vendido1 = cant_prev - (b.c_comprar() + b.c_vender());
-        int vendido2 = cant_prev - (b1.c_comprar() + b1.c_vender());
-        
-        if (vendido1 < vendido2 or (vendido1 == vendido2 and p_nodo > p_nodo1)) {
-            l = l1;
-            b = b1;
-            p_nodo = p_nodo1;
-        }
+    // Cantidad comerciada
+    int vendido1 = cant - (b.c_comprar() + b.c_vender());
+    int vendido2 = cant - (b1.c_comprar() + b1.c_vender());
+    
+    if (vendido1 < vendido2 or (vendido1 == vendido2 and p_nodo > p_nodo1)) {
+        l = l1;
+        b = b1;
+        p_nodo = p_nodo1;
     }
 }
 
