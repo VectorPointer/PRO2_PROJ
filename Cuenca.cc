@@ -171,7 +171,9 @@ void Cuenca::hacer_viaje(Barco& b, const CjtProductos& prod) {
     Barco b_aux = b;
     list<string> l;
     int size = -1;
-    calcular_ruta(b_aux, rio, l, size, 0);
+    int p_nodo = 0;
+    bool vende = false;
+    calcular_ruta(b_aux, rio, l, size, p_nodo, vende);
     cout << b.c_comprar() + b.c_vender() - (b_aux.c_comprar() + b_aux.c_vender()) << endl;
     // añade la ultima ciudad a la lista de viajes
     if (not l.empty()) b.viajar(l.back());
@@ -205,7 +207,7 @@ void Cuenca::barco_comercia(Barco& b, pair<int, int> tengo_necesito, bool comp_v
 
 // Pre: todas las ciudades del rio tienen que estar en cjtCiudades
 // Post: devuelve una lista de todas las ciudades en las que comercia
-void Cuenca::calcular_ruta(Barco& b, const BinTree<string>& t, list<string>& l, int& p_sold_out, int p_nodo) {
+void Cuenca::calcular_ruta(Barco& b, const BinTree<string>& t, list<string>& l, int& p_sold_out, int& p_nodo, bool& vende) {
     if (b.c_comprar() == 0 and b.c_vender() == 0) {
         p_sold_out = p_nodo;
         return;
@@ -224,23 +226,38 @@ void Cuenca::calcular_ruta(Barco& b, const BinTree<string>& t, list<string>& l, 
         barco_comercia(b, tengo_necesito, false);
     }
 
-    if (b.c_comprar() + b.c_vender() < cant_prev) l.push_back(id_ciudad);
+    if (b.c_comprar() + b.c_vender() < cant_prev) {
+        l.push_back(id_ciudad);
+        vende = true;
+    }
     
+    ++p_nodo;
     // Viajar a la siguente cuidad
     if (t.left().empty() and t.right().empty()) return;
     if (t.right().empty()) {
-        calcular_ruta(b, t.left(), l, p_sold_out, ++p_nodo);
+        int p_prev = p_nodo;
+        bool v = false;
+        calcular_ruta(b, t.left(), l, p_sold_out, p_nodo, v);
+        if (not v) p_nodo = p_prev;
     }
     else if (t.left().empty()) {
-        calcular_ruta(b, t.right(), l, p_sold_out, ++p_nodo);
+        int p_prev = p_nodo;
+        bool v = false;
+        calcular_ruta(b, t.right(), l, p_sold_out, p_nodo, v);
+        if (not v) p_nodo = p_prev;
     }
     else {
         Barco b1 = b;
         list<string> l1 = l;
         int p_nodo1 = p_nodo;
-        calcular_ruta(b, t.left(), l, p_sold_out, ++p_nodo);
-        calcular_ruta(b1, t.right(), l1, p_sold_out, ++p_nodo1);
-        
+        int p_prev = p_nodo;
+        bool v = false;
+        bool v1 = false;
+        calcular_ruta(b, t.left(), l, p_sold_out, p_nodo, v);
+        calcular_ruta(b1, t.right(), l1, p_sold_out, p_nodo1, v1);
+        if (not v) p_nodo = p_prev;
+        if (not v1) p_nodo1 = p_prev;
+
         // Cantidad comerciada
         int vendido1 = cant_prev - (b.c_comprar() + b.c_vender());
         int vendido2 = cant_prev - (b1.c_comprar() + b1.c_vender());

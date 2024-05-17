@@ -58,6 +58,6 @@ public:
     void redistribuir(const CjtProductos& prod);
     void red(const BinTree<string>& t, const CjtProductos& prod, Ciudad& c);
     void hacer_viaje(Barco& b, const CjtProductos& prod);
-    void calcular_ruta(Barco& b, const BinTree<string>& t, list<string>& l, int& p_sold_out, int p_nodo);
+    void calcular_ruta(Barco& b, const BinTree<string>& t, list<string>& l, int& p_sold_out, int& p_nodo, bool& vende);
 
 };
