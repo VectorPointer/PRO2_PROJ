@@ -1,0 +1,377 @@
+\hypertarget{classCelula}{}\doxysection{Referencia de la Clase Celula}
+\label{classCelula}\index{Celula@{Celula}}
+
+
+Representa el conjunto de características y operaciones de las células.  
+
+
+
+
+{\ttfamily \#include $<$Celula.\+hh$>$}
+
+\doxysubsection*{Métodos públicos}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classCelula_a3c5017fbcec8cb564acc666aa7e21206}{Celula}} ()
+\begin{DoxyCompactList}\small\item\em Creadora por defecto. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classCelula_a5e080df73087c699a63a14f70199c7d8}{lucha\+\_\+celulas}} (const \mbox{\hyperlink{classCelula}{Celula}} \&c2) const
+\begin{DoxyCompactList}\small\item\em Consultora que determina el resultado de la lucha entre dos células. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classCelula_a5df4eb2a36c5b638bc20df133b00e53d}{es\+\_\+vacia}} () const
+\begin{DoxyCompactList}\small\item\em Consultora que indica si la célula es vacía. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classCelula_a872a679a68e462dabde1ea4fe5fbc0ad}{num\+\_\+param}} ()
+\begin{DoxyCompactList}\small\item\em Consultora del número de parámetros de una célula. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classCelula_a5124ea0c0da24dfc295dcc428652ee43}{leer}} (int N)
+\begin{DoxyCompactList}\small\item\em Operación de lectura. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classCelula_aaf00aa97d8ef46dea63ff28eef3ad30d}{escribir}} () const
+\begin{DoxyCompactList}\small\item\em Operación de escritura. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Métodos públicos estáticos}
+\begin{DoxyCompactItemize}
+\item 
+static int \mbox{\hyperlink{classCelula_ad1f2960d79a418652964b6aeedaa8243}{id\+\_\+vacia}} ()
+\begin{DoxyCompactList}\small\item\em Consultora del identificador especial de células vacías. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Atributos privados}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{classCelula_a0984a8b3deeed4979ed6f6141edc3c0c}{id}}
+\begin{DoxyCompactList}\small\item\em Identificador de la célula. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classCelula_abda46be7b30a13909d9819c46238080b}{i\+\_\+tol}}
+\begin{DoxyCompactList}\small\item\em Indice de tolerancia. \end{DoxyCompactList}\item 
+vector$<$ double $>$ \mbox{\hyperlink{classCelula_a386c6da3af12b5662e3866675d60a4b7}{param}}
+\begin{DoxyCompactList}\small\item\em Parámetros de la célula ~\newline
+ \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Atributos privados estáticos}
+\begin{DoxyCompactItemize}
+\item 
+static const int \mbox{\hyperlink{classCelula_affff67b41ead0b1f3a3f4faad6c049ac}{ID\+\_\+\+VACIA}} = 0
+\begin{DoxyCompactList}\small\item\em Identificador especial para células vacias. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descripción detallada}
+Representa el conjunto de características y operaciones de las células. 
+
+Ofrece la operación de lucha entre células y las operaciones de lectura y escritura.
+
+Dado que vamos a necesitar leer árboles de células, definimos el concepto de célula vacía para disponer de un formato de entrada parecido al de las anteriores sesiones de laboratorio, en las que se emplea una \char`\"{}marca\char`\"{} para indicar la lectura de un árbol vacío. 
+
+Definición en la línea \mbox{\hyperlink{Celula_8hh_source_l00030}{30}} del archivo \mbox{\hyperlink{Celula_8hh_source}{Celula.\+hh}}.
+
+
+
+\doxysubsection{Documentación del constructor y destructor}
+\mbox{\Hypertarget{classCelula_a3c5017fbcec8cb564acc666aa7e21206}\label{classCelula_a3c5017fbcec8cb564acc666aa7e21206}} 
+\index{Celula@{Celula}!Celula@{Celula}}
+\index{Celula@{Celula}!Celula@{Celula}}
+\doxysubsubsection{\texorpdfstring{Celula()}{Celula()}}
+{\footnotesize\ttfamily Celula\+::\+Celula (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Creadora por defecto. 
+
+\begin{DoxyPrecond}{Precondición}
+cierto 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondición}
+El resultado es una célula vacía, con índice de tolerancia cero y cero parámetros 
+\end{DoxyPostcond}
+\begin{DoxyParagraph}{Coste}
+Constante 
+\end{DoxyParagraph}
+
+
+Definición en la línea \mbox{\hyperlink{Celula_8cc_source_l00007}{7}} del archivo \mbox{\hyperlink{Celula_8cc_source}{Celula.\+cc}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00008 \{}
+\DoxyCodeLine{00009   \textcolor{comment}{// Inicializa una célula con el id de célula vacía}}
+\DoxyCodeLine{00010   \textcolor{keywordtype}{id} = \mbox{\hyperlink{classCelula_affff67b41ead0b1f3a3f4faad6c049ac}{ID\_VACIA}};}
+\DoxyCodeLine{00011   \mbox{\hyperlink{classCelula_abda46be7b30a13909d9819c46238080b}{i\_tol}} = 0;}
+\DoxyCodeLine{00012 \}}
+
+\end{DoxyCode}
+
+
+\doxysubsection{Documentación de las funciones miembro}
+\mbox{\Hypertarget{classCelula_a5df4eb2a36c5b638bc20df133b00e53d}\label{classCelula_a5df4eb2a36c5b638bc20df133b00e53d}} 
+\index{Celula@{Celula}!es\_vacia@{es\_vacia}}
+\index{es\_vacia@{es\_vacia}!Celula@{Celula}}
+\doxysubsubsection{\texorpdfstring{es\_vacia()}{es\_vacia()}}
+{\footnotesize\ttfamily bool Celula\+::es\+\_\+vacia (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Consultora que indica si la célula es vacía. 
+
+\begin{DoxyPrecond}{Precondición}
+cierto 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondición}
+El resultado indica si la célula es vacía o no 
+\end{DoxyPostcond}
+\begin{DoxyParagraph}{Coste}
+Constante 
+\end{DoxyParagraph}
+
+
+Definición en la línea \mbox{\hyperlink{Celula_8cc_source_l00041}{41}} del archivo \mbox{\hyperlink{Celula_8cc_source}{Celula.\+cc}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00042 \{}
+\DoxyCodeLine{00043   \textcolor{keywordflow}{return} \textcolor{keywordtype}{id} == \mbox{\hyperlink{classCelula_affff67b41ead0b1f3a3f4faad6c049ac}{ID\_VACIA}};}
+\DoxyCodeLine{00044 \}}
+
+\end{DoxyCode}
+\mbox{\Hypertarget{classCelula_aaf00aa97d8ef46dea63ff28eef3ad30d}\label{classCelula_aaf00aa97d8ef46dea63ff28eef3ad30d}} 
+\index{Celula@{Celula}!escribir@{escribir}}
+\index{escribir@{escribir}!Celula@{Celula}}
+\doxysubsubsection{\texorpdfstring{escribir()}{escribir()}}
+{\footnotesize\ttfamily void Celula\+::escribir (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Operación de escritura. 
+
+\begin{DoxyPrecond}{Precondición}
+cierto 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondición}
+Se ha escrito el identificador del parámetro implícito por el canal de salida estándard 
+\end{DoxyPostcond}
+\begin{DoxyParagraph}{Coste}
+Lineal respecto al número de parámetros de una célula 
+\end{DoxyParagraph}
+
+
+Definición en la línea \mbox{\hyperlink{Celula_8cc_source_l00072}{72}} del archivo \mbox{\hyperlink{Celula_8cc_source}{Celula.\+cc}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00073 \{}
+\DoxyCodeLine{00074   \textcolor{comment}{// Análogamente, se trata sólo de escribir los componentes que nos interesan,}}
+\DoxyCodeLine{00075   \textcolor{comment}{// en este caso, según el enunciado, el identificador de la célula.}}
+\DoxyCodeLine{00076   cout << \mbox{\hyperlink{classCelula_a0984a8b3deeed4979ed6f6141edc3c0c}{id}};}
+\DoxyCodeLine{00077 \}}
+
+\end{DoxyCode}
+\mbox{\Hypertarget{classCelula_ad1f2960d79a418652964b6aeedaa8243}\label{classCelula_ad1f2960d79a418652964b6aeedaa8243}} 
+\index{Celula@{Celula}!id\_vacia@{id\_vacia}}
+\index{id\_vacia@{id\_vacia}!Celula@{Celula}}
+\doxysubsubsection{\texorpdfstring{id\_vacia()}{id\_vacia()}}
+{\footnotesize\ttfamily int Celula\+::id\+\_\+vacia (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Consultora del identificador especial de células vacías. 
+
+\begin{DoxyPrecond}{Precondición}
+cierto 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondición}
+El resultado es el identificador de célula vacía 
+\end{DoxyPostcond}
+\begin{DoxyParagraph}{Coste}
+Constante 
+\end{DoxyParagraph}
+
+
+Definición en la línea \mbox{\hyperlink{Celula_8cc_source_l00050}{50}} del archivo \mbox{\hyperlink{Celula_8cc_source}{Celula.\+cc}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00051 \{}
+\DoxyCodeLine{00052   \textcolor{keywordflow}{return} \mbox{\hyperlink{classCelula_affff67b41ead0b1f3a3f4faad6c049ac}{ID\_VACIA}};}
+\DoxyCodeLine{00053 \}}
+
+\end{DoxyCode}
+\mbox{\Hypertarget{classCelula_a5124ea0c0da24dfc295dcc428652ee43}\label{classCelula_a5124ea0c0da24dfc295dcc428652ee43}} 
+\index{Celula@{Celula}!leer@{leer}}
+\index{leer@{leer}!Celula@{Celula}}
+\doxysubsubsection{\texorpdfstring{leer()}{leer()}}
+{\footnotesize\ttfamily void Celula\+::leer (\begin{DoxyParamCaption}\item[{int}]{N }\end{DoxyParamCaption})}
+
+
+
+Operación de lectura. 
+
+\begin{DoxyPrecond}{Precondición}
+N\texorpdfstring{$>$}{>}0, el canal de entrada estándar contiene un entero; si dicho entero no corresponde a un identificador de célula vacía, a continuación contiene otro entero y N doubles 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondición}
+El parámetro implícito pasa a tener un identificador (el primer entero del canal de entrada estándar); si éste no es el de una célula vacía, el p.\+i. también tendrá un índice de tolerancia y N parámetros nuevos, leídos del canal de entrada estándar 
+\end{DoxyPostcond}
+\begin{DoxyParagraph}{Coste}
+Lineal respecto a N (número de parámetros de una célula) 
+\end{DoxyParagraph}
+
+
+Definición en la línea \mbox{\hyperlink{Celula_8cc_source_l00055}{55}} del archivo \mbox{\hyperlink{Celula_8cc_source}{Celula.\+cc}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00056 \{}
+\DoxyCodeLine{00057   \textcolor{comment}{// Simplemente lee todos los componentes de la célula teniendo en cuenta que si }}
+\DoxyCodeLine{00058   \textcolor{comment}{// el identificador es cero se trata de una celula "{}marca"{} y no es necesario continuar leyendo.}}
+\DoxyCodeLine{00059 }
+\DoxyCodeLine{00060   \textcolor{keywordflow}{if} (N<=0) \textcolor{keywordflow}{throw} PRO2Excepcio(\textcolor{stringliteral}{"{}La celula ha de tener N parametros (N>0)"{}});}
+\DoxyCodeLine{00061 }
+\DoxyCodeLine{00062   cin >> \mbox{\hyperlink{classCelula_a0984a8b3deeed4979ed6f6141edc3c0c}{id}};}
+\DoxyCodeLine{00063   \textcolor{keywordflow}{if} (\textcolor{keywordtype}{id} != \mbox{\hyperlink{classCelula_affff67b41ead0b1f3a3f4faad6c049ac}{ID\_VACIA}}) \{}
+\DoxyCodeLine{00064     cin >> \mbox{\hyperlink{classCelula_abda46be7b30a13909d9819c46238080b}{i\_tol}};}
+\DoxyCodeLine{00065     \mbox{\hyperlink{classCelula_a386c6da3af12b5662e3866675d60a4b7}{param}} = vector<double> (N);}
+\DoxyCodeLine{00066     \textcolor{keywordflow}{for} (\textcolor{keywordtype}{int} i = 0; i < N; ++i) \{}
+\DoxyCodeLine{00067       cin >> \mbox{\hyperlink{classCelula_a386c6da3af12b5662e3866675d60a4b7}{param}}[i];}
+\DoxyCodeLine{00068     \}}
+\DoxyCodeLine{00069   \}}
+\DoxyCodeLine{00070 \}}
+
+\end{DoxyCode}
+\mbox{\Hypertarget{classCelula_a5e080df73087c699a63a14f70199c7d8}\label{classCelula_a5e080df73087c699a63a14f70199c7d8}} 
+\index{Celula@{Celula}!lucha\_celulas@{lucha\_celulas}}
+\index{lucha\_celulas@{lucha\_celulas}!Celula@{Celula}}
+\doxysubsubsection{\texorpdfstring{lucha\_celulas()}{lucha\_celulas()}}
+{\footnotesize\ttfamily int Celula\+::lucha\+\_\+celulas (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classCelula}{Celula}} \&}]{c2 }\end{DoxyParamCaption}) const}
+
+
+
+Consultora que determina el resultado de la lucha entre dos células. 
+
+\begin{DoxyPrecond}{Precondición}
+El parámetro implícito (c1) y c2 tienen el mismo número de parámetros 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondición}
+Retorna el resultado de la lucha entre c1 y c2, que vale 1 si y solo si c1 vence a c2; 2 si y solo si c2 vence a c1; 3 si y solo si no vence ninguna de las dos 
+\end{DoxyPostcond}
+\begin{DoxyParagraph}{Coste}
+Lineal respecto al número de parámetros de una célula 
+\end{DoxyParagraph}
+
+
+Definición en la línea \mbox{\hyperlink{Celula_8cc_source_l00014}{14}} del archivo \mbox{\hyperlink{Celula_8cc_source}{Celula.\+cc}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00015 \{}
+\DoxyCodeLine{00016 }
+\DoxyCodeLine{00017   \textcolor{keywordflow}{if} (\mbox{\hyperlink{classCelula_a386c6da3af12b5662e3866675d60a4b7}{param}}.size()!=c2.\mbox{\hyperlink{classCelula_a386c6da3af12b5662e3866675d60a4b7}{param}}.size()) \textcolor{keywordflow}{throw} PRO2Excepcio(\textcolor{stringliteral}{"{}Las dos células han de tener el mismo número de parámetros"{}});}
+\DoxyCodeLine{00018 }
+\DoxyCodeLine{00019   \textcolor{comment}{// Se trata de obtener la diferencia entre el número de posiciones de la primera}}
+\DoxyCodeLine{00020   \textcolor{comment}{// célula que superan a las de la segunda y viceversa. Después se compara dicha}}
+\DoxyCodeLine{00021   \textcolor{comment}{// diferencia con los indicadores de tolerancia.}}
+\DoxyCodeLine{00022   \textcolor{keywordtype}{int} i = 0; }
+\DoxyCodeLine{00023   \textcolor{keywordtype}{int} dif = 0;}
+\DoxyCodeLine{00024 }
+\DoxyCodeLine{00025   \textcolor{comment}{// Inv: dif = diferencia entre el número de posiciones en [0..i-\/1] en que c1 supera a c2 }}
+\DoxyCodeLine{00026   \textcolor{comment}{// y viceversa, 0<=i<=param.size()}}
+\DoxyCodeLine{00027   }
+\DoxyCodeLine{00028   \textcolor{keywordflow}{while} (i < \mbox{\hyperlink{classCelula_a386c6da3af12b5662e3866675d60a4b7}{param}}.size()) \{}
+\DoxyCodeLine{00029     \textcolor{keywordflow}{if} (\mbox{\hyperlink{classCelula_a386c6da3af12b5662e3866675d60a4b7}{param}}[i] > c2.\mbox{\hyperlink{classCelula_a386c6da3af12b5662e3866675d60a4b7}{param}}[i]) ++dif;}
+\DoxyCodeLine{00030     \textcolor{keywordflow}{else} \textcolor{keywordflow}{if} (\mbox{\hyperlink{classCelula_a386c6da3af12b5662e3866675d60a4b7}{param}}[i] < c2.\mbox{\hyperlink{classCelula_a386c6da3af12b5662e3866675d60a4b7}{param}}[i]) -\/-\/dif;}
+\DoxyCodeLine{00031     ++i;}
+\DoxyCodeLine{00032   \}}
+\DoxyCodeLine{00033   \textcolor{comment}{// Post1: dif = diferencia entre el número de posiciones totales en que }}
+\DoxyCodeLine{00034   \textcolor{comment}{// c1 supera a c2 y viceversa }}
+\DoxyCodeLine{00035   \textcolor{keywordtype}{int} n = 3;}
+\DoxyCodeLine{00036   \textcolor{keywordflow}{if} (dif > c2.\mbox{\hyperlink{classCelula_abda46be7b30a13909d9819c46238080b}{i\_tol}}) n = 1;}
+\DoxyCodeLine{00037   \textcolor{keywordflow}{else} \textcolor{keywordflow}{if} (dif < -\/\mbox{\hyperlink{classCelula_abda46be7b30a13909d9819c46238080b}{i\_tol}}) n = 2;}
+\DoxyCodeLine{00038   \textcolor{keywordflow}{return} n;}
+\DoxyCodeLine{00039 \}}
+
+\end{DoxyCode}
+\mbox{\Hypertarget{classCelula_a872a679a68e462dabde1ea4fe5fbc0ad}\label{classCelula_a872a679a68e462dabde1ea4fe5fbc0ad}} 
+\index{Celula@{Celula}!num\_param@{num\_param}}
+\index{num\_param@{num\_param}!Celula@{Celula}}
+\doxysubsubsection{\texorpdfstring{num\_param()}{num\_param()}}
+{\footnotesize\ttfamily int Celula\+::num\+\_\+param (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Consultora del número de parámetros de una célula. 
+
+\begin{DoxyPrecond}{Precondición}
+cierto 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondición}
+El resultado es el número de parámetros de una célula 
+\end{DoxyPostcond}
+\begin{DoxyParagraph}{Coste}
+Constante 
+\end{DoxyParagraph}
+
+
+Definición en la línea \mbox{\hyperlink{Celula_8cc_source_l00046}{46}} del archivo \mbox{\hyperlink{Celula_8cc_source}{Celula.\+cc}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00046                      \{}
+\DoxyCodeLine{00047   \textcolor{keywordflow}{return} \mbox{\hyperlink{classCelula_a386c6da3af12b5662e3866675d60a4b7}{param}}.size();}
+\DoxyCodeLine{00048 \}}
+
+\end{DoxyCode}
+
+
+\doxysubsection{Documentación de los datos miembro}
+\mbox{\Hypertarget{classCelula_abda46be7b30a13909d9819c46238080b}\label{classCelula_abda46be7b30a13909d9819c46238080b}} 
+\index{Celula@{Celula}!i\_tol@{i\_tol}}
+\index{i\_tol@{i\_tol}!Celula@{Celula}}
+\doxysubsubsection{\texorpdfstring{i\_tol}{i\_tol}}
+{\footnotesize\ttfamily int Celula\+::i\+\_\+tol\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Indice de tolerancia. 
+
+
+
+Definición en la línea \mbox{\hyperlink{Celula_8hh_source_l00039}{39}} del archivo \mbox{\hyperlink{Celula_8hh_source}{Celula.\+hh}}.
+
+\mbox{\Hypertarget{classCelula_a0984a8b3deeed4979ed6f6141edc3c0c}\label{classCelula_a0984a8b3deeed4979ed6f6141edc3c0c}} 
+\index{Celula@{Celula}!id@{id}}
+\index{id@{id}!Celula@{Celula}}
+\doxysubsubsection{\texorpdfstring{id}{id}}
+{\footnotesize\ttfamily int Celula\+::id\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Identificador de la célula. 
+
+
+
+Definición en la línea \mbox{\hyperlink{Celula_8hh_source_l00037}{37}} del archivo \mbox{\hyperlink{Celula_8hh_source}{Celula.\+hh}}.
+
+\mbox{\Hypertarget{classCelula_affff67b41ead0b1f3a3f4faad6c049ac}\label{classCelula_affff67b41ead0b1f3a3f4faad6c049ac}} 
+\index{Celula@{Celula}!ID\_VACIA@{ID\_VACIA}}
+\index{ID\_VACIA@{ID\_VACIA}!Celula@{Celula}}
+\doxysubsubsection{\texorpdfstring{ID\_VACIA}{ID\_VACIA}}
+{\footnotesize\ttfamily const int Celula\+::\+ID\+\_\+\+VACIA = 0\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+
+
+Identificador especial para células vacias. 
+
+
+
+Definición en la línea \mbox{\hyperlink{Celula_8hh_source_l00035}{35}} del archivo \mbox{\hyperlink{Celula_8hh_source}{Celula.\+hh}}.
+
+\mbox{\Hypertarget{classCelula_a386c6da3af12b5662e3866675d60a4b7}\label{classCelula_a386c6da3af12b5662e3866675d60a4b7}} 
+\index{Celula@{Celula}!param@{param}}
+\index{param@{param}!Celula@{Celula}}
+\doxysubsubsection{\texorpdfstring{param}{param}}
+{\footnotesize\ttfamily vector$<$double$>$ Celula\+::param\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Parámetros de la célula ~\newline
+ 
+
+
+
+Definición en la línea \mbox{\hyperlink{Celula_8hh_source_l00041}{41}} del archivo \mbox{\hyperlink{Celula_8hh_source}{Celula.\+hh}}.
+
+
+
+La documentación para esta clase fue generada a partir de los siguientes ficheros\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{Celula_8hh}{Celula.\+hh}}\item 
+\mbox{\hyperlink{Celula_8cc}{Celula.\+cc}}\end{DoxyCompactItemize}

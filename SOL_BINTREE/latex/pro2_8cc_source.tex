@@ -1,0 +1,45 @@
+\hypertarget{pro2_8cc_source}{}\doxysection{pro2.\+cc}
+\mbox{\hyperlink{pro2_8cc}{Ir a la documentación de este archivo.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{pro2_8cc_source_l00001}00001 }
+\DoxyCodeLine{\Hypertarget{pro2_8cc_source_l00040}00040 \textcolor{preprocessor}{\#include "{}\mbox{\hyperlink{Sistema_8hh}{Sistema.hh}}"{}}}
+\DoxyCodeLine{\Hypertarget{pro2_8cc_source_l00041}00041 \textcolor{preprocessor}{\#include "{}\mbox{\hyperlink{Organismo_8hh}{Organismo.hh}}"{}} \textcolor{comment}{// redundante, pero necesario para el diagrama}}
+\DoxyCodeLine{\Hypertarget{pro2_8cc_source_l00042}00042 \textcolor{preprocessor}{\#ifndef NO\_DIAGRAM}}
+\DoxyCodeLine{\Hypertarget{pro2_8cc_source_l00043}00043 \textcolor{preprocessor}{\#include "{}readbool.hh"{}}}
+\DoxyCodeLine{\Hypertarget{pro2_8cc_source_l00044}00044 \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{\Hypertarget{pro2_8cc_source_l00045}\mbox{\hyperlink{pro2_8cc_ae66f6b31b5ad750f1fe042a706a4e3d4}{00045}} \textcolor{keywordtype}{int} \mbox{\hyperlink{pro2_8cc_ae66f6b31b5ad750f1fe042a706a4e3d4}{main}}() }
+\DoxyCodeLine{\Hypertarget{pro2_8cc_source_l00046}00046 \{}
+\DoxyCodeLine{\Hypertarget{pro2_8cc_source_l00047}00047   \textcolor{keywordtype}{int} N; \textcolor{comment}{//  Número de parámetros de las células}}
+\DoxyCodeLine{\Hypertarget{pro2_8cc_source_l00048}00048   cin >> N; }
+\DoxyCodeLine{\Hypertarget{pro2_8cc_source_l00049}00049   \mbox{\hyperlink{classSistema}{Sistema}} S;}
+\DoxyCodeLine{\Hypertarget{pro2_8cc_source_l00050}00050   S.\mbox{\hyperlink{classSistema_ae670549104642dd4664ac8f794b4b1e9}{leer}}(N);}
+\DoxyCodeLine{\Hypertarget{pro2_8cc_source_l00051}00051   \textcolor{keywordtype}{int} op; \textcolor{comment}{// Código de operación}}
+\DoxyCodeLine{\Hypertarget{pro2_8cc_source_l00052}00052   cin >> op;}
+\DoxyCodeLine{\Hypertarget{pro2_8cc_source_l00053}00053   \textcolor{keywordflow}{while} (op != -\/3) \{}
+\DoxyCodeLine{\Hypertarget{pro2_8cc_source_l00054}00054     \textcolor{keywordflow}{if} (op == -\/1 ) \{}
+\DoxyCodeLine{\Hypertarget{pro2_8cc_source_l00055}00055       \mbox{\hyperlink{classOrganismo}{Organismo}} O;}
+\DoxyCodeLine{\Hypertarget{pro2_8cc_source_l00056}00056       O.\mbox{\hyperlink{classOrganismo_a189d611401e25f603103c420d0b62e23}{leer}}(N);}
+\DoxyCodeLine{\Hypertarget{pro2_8cc_source_l00057}00057       \textcolor{keywordtype}{bool} sobrevive;}
+\DoxyCodeLine{\Hypertarget{pro2_8cc_source_l00058}00058       S.\mbox{\hyperlink{classSistema_a6522b718fc0701d38c2e2d2c2d2e88a6}{anadir\_organismo}}(O, sobrevive);}
+\DoxyCodeLine{\Hypertarget{pro2_8cc_source_l00059}00059       cout << \textcolor{stringliteral}{"{}Entrada del nuevo organismo"{}} << endl;}
+\DoxyCodeLine{\Hypertarget{pro2_8cc_source_l00060}00060       cout << O.\mbox{\hyperlink{classOrganismo_a67b5eb103c0fafc294e5068fee57513c}{num\_victimas}}() << \textcolor{stringliteral}{"{} "{}} << sobrevive << endl;  }
+\DoxyCodeLine{\Hypertarget{pro2_8cc_source_l00061}00061     \} }
+\DoxyCodeLine{\Hypertarget{pro2_8cc_source_l00062}00062     \textcolor{keywordflow}{else} \textcolor{keywordflow}{if} (op == -\/2) \{}
+\DoxyCodeLine{\Hypertarget{pro2_8cc_source_l00063}00063       \textcolor{keywordtype}{bool} tipo = readbool();     }
+\DoxyCodeLine{\Hypertarget{pro2_8cc_source_l00064}00064       \textcolor{keywordtype}{bool} estr = readbool();}
+\DoxyCodeLine{\Hypertarget{pro2_8cc_source_l00065}00065       \textcolor{keywordflow}{if} (tipo)\{}
+\DoxyCodeLine{\Hypertarget{pro2_8cc_source_l00066}00066     \textcolor{keywordflow}{if} (estr) cout << \textcolor{stringliteral}{"{}Defensivos del sistema con estructura"{}} << endl;  }
+\DoxyCodeLine{\Hypertarget{pro2_8cc_source_l00067}00067     \textcolor{keywordflow}{else} cout << \textcolor{stringliteral}{"{}Defensivos del sistema sin estructura"{}} << endl;}
+\DoxyCodeLine{\Hypertarget{pro2_8cc_source_l00068}00068       \}}
+\DoxyCodeLine{\Hypertarget{pro2_8cc_source_l00069}00069       \textcolor{keywordflow}{else} \{}
+\DoxyCodeLine{\Hypertarget{pro2_8cc_source_l00070}00070     \textcolor{keywordflow}{if} (estr) cout << \textcolor{stringliteral}{"{}Malignos del sistema con estructura"{}} << endl;}
+\DoxyCodeLine{\Hypertarget{pro2_8cc_source_l00071}00071     \textcolor{keywordflow}{else} cout << \textcolor{stringliteral}{"{}Malignos del sistema sin estructura"{}} << endl;}
+\DoxyCodeLine{\Hypertarget{pro2_8cc_source_l00072}00072       \}}
+\DoxyCodeLine{\Hypertarget{pro2_8cc_source_l00073}00073       S.\mbox{\hyperlink{classSistema_af966ec976e21575590b8380ffbaa57ae}{escribir}}(tipo, estr);}
+\DoxyCodeLine{\Hypertarget{pro2_8cc_source_l00074}00074     \}}
+\DoxyCodeLine{\Hypertarget{pro2_8cc_source_l00075}00075     cin >> op;}
+\DoxyCodeLine{\Hypertarget{pro2_8cc_source_l00076}00076   \}}
+\DoxyCodeLine{\Hypertarget{pro2_8cc_source_l00077}00077 \}}
+\DoxyCodeLine{\Hypertarget{pro2_8cc_source_l00078}00078 }
+
+\end{DoxyCode}

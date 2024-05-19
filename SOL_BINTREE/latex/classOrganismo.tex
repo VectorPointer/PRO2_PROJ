@@ -1,0 +1,584 @@
+\hypertarget{classOrganismo}{}\doxysection{Referencia de la Clase Organismo}
+\label{classOrganismo}\index{Organismo@{Organismo}}
+
+
+Representa la información y las operaciones asociadas a un organismo.  
+
+
+
+
+{\ttfamily \#include $<$Organismo.\+hh$>$}
+
+\doxysubsection*{Métodos públicos}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classOrganismo_aa5dbeed205b53c0e555ef2a6456da144}{Organismo}} ()
+\begin{DoxyCompactList}\small\item\em Creadora por defecto. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classOrganismo_a4fa50ea637c25ee2b04bd1805ec634dc}{anadir\+\_\+id}} (int \mbox{\hyperlink{classOrganismo_a30be1823d3711fec651a5a4b1dc1cee5}{id}})
+\begin{DoxyCompactList}\small\item\em Modificadora del identificador. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classOrganismo_ae498385e40b42c4e9b11226befd6e4c6}{incrementar\+\_\+victimas}} ()
+\begin{DoxyCompactList}\small\item\em Modificadora del número de víctimas. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classOrganismo_a688df2e6328b6cd8a7a0e28f449f3f5b}{lucha\+\_\+organismos}} (const \mbox{\hyperlink{classOrganismo}{Organismo}} \&o2) const
+\begin{DoxyCompactList}\small\item\em Consultora del resultado de la lucha entre dos organismos. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classOrganismo_aa69aa3655cef666ce902c1eb9c8e1843}{es\+\_\+maligno}} () const
+\begin{DoxyCompactList}\small\item\em Consultora de la malignidad del organismo. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classOrganismo_a67b5eb103c0fafc294e5068fee57513c}{num\+\_\+victimas}} () const
+\begin{DoxyCompactList}\small\item\em Consultora del número de víctimas. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classOrganismo_a189d611401e25f603103c420d0b62e23}{leer}} (int N)
+\begin{DoxyCompactList}\small\item\em Operación de lectura. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classOrganismo_a976d558a4378dd8d186b9071f77b0d9a}{escribir}} (bool estr) const
+\begin{DoxyCompactList}\small\item\em Operación de escritura. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Métodos privados estáticos}
+\begin{DoxyCompactItemize}
+\item 
+static bool \mbox{\hyperlink{classOrganismo_ab23431106c600e47b6666b5136b1355a}{simetricos}} (const Bin\+Tree$<$ \mbox{\hyperlink{classCelula}{Celula}} $>$ \&a1, const Bin\+Tree$<$ \mbox{\hyperlink{classCelula}{Celula}} $>$ \&a2)
+\begin{DoxyCompactList}\small\item\em Comprobación de simetría de dos árboles. \end{DoxyCompactList}\item 
+static pair$<$ int, int $>$ \mbox{\hyperlink{classOrganismo_ade19332be2c0113505ec49cc03b4e9a8}{lucha\+\_\+arboles}} (const Bin\+Tree$<$ \mbox{\hyperlink{classCelula}{Celula}} $>$ \&a1, const Bin\+Tree$<$ \mbox{\hyperlink{classCelula}{Celula}} $>$ \&a2)
+\begin{DoxyCompactList}\small\item\em Lucha de dos árboles de células. \end{DoxyCompactList}\item 
+static void \mbox{\hyperlink{classOrganismo_aa0ce27fb61041a40546fbd062efe84e7}{leer\+\_\+arbol\+\_\+celulas}} (int N, Bin\+Tree$<$ \mbox{\hyperlink{classCelula}{Celula}} $>$ \&a)
+\begin{DoxyCompactList}\small\item\em Operación de lectura de un árbol de células. \end{DoxyCompactList}\item 
+static void \mbox{\hyperlink{classOrganismo_a5ab26bf4286897ed99ebda39859bbf32}{escribir\+\_\+arbol\+\_\+celulas\+\_\+id}} (const Bin\+Tree$<$ \mbox{\hyperlink{classCelula}{Celula}} $>$ \&a)
+\begin{DoxyCompactList}\small\item\em Operación de escritura de un árbol de células. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Atributos privados}
+\begin{DoxyCompactItemize}
+\item 
+Bin\+Tree$<$ \mbox{\hyperlink{classCelula}{Celula}} $>$ \mbox{\hyperlink{classOrganismo_a61023138644fc72610fc99189d3ba2ff}{celulas}}
+\begin{DoxyCompactList}\small\item\em Estructura celular del organismo. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classOrganismo_a30be1823d3711fec651a5a4b1dc1cee5}{id}}
+\begin{DoxyCompactList}\small\item\em Identificador del organismo. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classOrganismo_a85a5d1b9d31fa209d1ed0d596dbbed61}{maligno}}
+\begin{DoxyCompactList}\small\item\em Indica si es maligno (true) o defensivo (false) \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classOrganismo_abb3e56487a080df544a6ff96e5e42520}{victimas}}
+\begin{DoxyCompactList}\small\item\em Número de víctimas del organismo. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descripción detallada}
+Representa la información y las operaciones asociadas a un organismo. 
+
+Sus operaciones son las modificadoras de identificador y de número de organismos destruidos, las consultoras de si un organismo es maligno y la de su número de víctimas, la que devuelve el resultado de una lucha de dos organismos, la de lectura (única que produce un organismo nuevo) y la de escritura.
+
+Notad que hemos declarado las operaciones auxiliares como {\itshape private} y {\itshape static}. Recordad que las operaciones {\itshape static} no admiten calificadores como {\itshape const} 
+
+Definición en la línea \mbox{\hyperlink{Organismo_8hh_source_l00026}{26}} del archivo \mbox{\hyperlink{Organismo_8hh_source}{Organismo.\+hh}}.
+
+
+
+\doxysubsection{Documentación del constructor y destructor}
+\mbox{\Hypertarget{classOrganismo_aa5dbeed205b53c0e555ef2a6456da144}\label{classOrganismo_aa5dbeed205b53c0e555ef2a6456da144}} 
+\index{Organismo@{Organismo}!Organismo@{Organismo}}
+\index{Organismo@{Organismo}!Organismo@{Organismo}}
+\doxysubsubsection{\texorpdfstring{Organismo()}{Organismo()}}
+{\footnotesize\ttfamily Organismo\+::\+Organismo (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Creadora por defecto. 
+
+\begin{DoxyPrecond}{Precondición}
+cierto 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondición}
+El resultado es un organismo defensivo, con id=0, sin células y sin victimas 
+\end{DoxyPostcond}
+\begin{DoxyParagraph}{Coste}
+Constante 
+\end{DoxyParagraph}
+
+
+Definición en la línea \mbox{\hyperlink{Organismo_8cc_source_l00011}{11}} del archivo \mbox{\hyperlink{Organismo_8cc_source}{Organismo.\+cc}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00012 \{}
+\DoxyCodeLine{00013   \textcolor{keywordtype}{id}=0;}
+\DoxyCodeLine{00014   \mbox{\hyperlink{classOrganismo_a85a5d1b9d31fa209d1ed0d596dbbed61}{maligno}}=\textcolor{keyword}{false};}
+\DoxyCodeLine{00015   \mbox{\hyperlink{classOrganismo_abb3e56487a080df544a6ff96e5e42520}{victimas}}=0;}
+\DoxyCodeLine{00016 \}}
+
+\end{DoxyCode}
+
+
+\doxysubsection{Documentación de las funciones miembro}
+\mbox{\Hypertarget{classOrganismo_a4fa50ea637c25ee2b04bd1805ec634dc}\label{classOrganismo_a4fa50ea637c25ee2b04bd1805ec634dc}} 
+\index{Organismo@{Organismo}!anadir\_id@{anadir\_id}}
+\index{anadir\_id@{anadir\_id}!Organismo@{Organismo}}
+\doxysubsubsection{\texorpdfstring{anadir\_id()}{anadir\_id()}}
+{\footnotesize\ttfamily void Organismo\+::anadir\+\_\+id (\begin{DoxyParamCaption}\item[{int}]{id }\end{DoxyParamCaption})}
+
+
+
+Modificadora del identificador. 
+
+\begin{DoxyPrecond}{Precondición}
+cierto 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondición}
+El parámetro implícito pasa a tener a {\itshape id} como identificador 
+\end{DoxyPostcond}
+\begin{DoxyParagraph}{Coste}
+Constante ~\newline
+ 
+\end{DoxyParagraph}
+
+
+Definición en la línea \mbox{\hyperlink{Organismo_8cc_source_l00023}{23}} del archivo \mbox{\hyperlink{Organismo_8cc_source}{Organismo.\+cc}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00024 \{}
+\DoxyCodeLine{00025   this-\/>\textcolor{keywordtype}{id} = \mbox{\hyperlink{classOrganismo_a30be1823d3711fec651a5a4b1dc1cee5}{id}};}
+\DoxyCodeLine{00026 \}}
+
+\end{DoxyCode}
+\mbox{\Hypertarget{classOrganismo_aa69aa3655cef666ce902c1eb9c8e1843}\label{classOrganismo_aa69aa3655cef666ce902c1eb9c8e1843}} 
+\index{Organismo@{Organismo}!es\_maligno@{es\_maligno}}
+\index{es\_maligno@{es\_maligno}!Organismo@{Organismo}}
+\doxysubsubsection{\texorpdfstring{es\_maligno()}{es\_maligno()}}
+{\footnotesize\ttfamily bool Organismo\+::es\+\_\+maligno (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Consultora de la malignidad del organismo. 
+
+\begin{DoxyPrecond}{Precondición}
+cierto 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondición}
+El resultado es cierto si el parametro implícito es un organismo maligno y falso en caso contrario 
+\end{DoxyPostcond}
+\begin{DoxyParagraph}{Coste}
+Constante 
+\end{DoxyParagraph}
+
+
+Definición en la línea \mbox{\hyperlink{Organismo_8cc_source_l00097}{97}} del archivo \mbox{\hyperlink{Organismo_8cc_source}{Organismo.\+cc}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00098 \{}
+\DoxyCodeLine{00099   \textcolor{comment}{// Devuelve el valor del campo "{}maligno"{} del organismo correspondiente.}}
+\DoxyCodeLine{00100   \textcolor{keywordflow}{return} \mbox{\hyperlink{classOrganismo_a85a5d1b9d31fa209d1ed0d596dbbed61}{maligno}};}
+\DoxyCodeLine{00101 \}}
+
+\end{DoxyCode}
+\mbox{\Hypertarget{classOrganismo_a976d558a4378dd8d186b9071f77b0d9a}\label{classOrganismo_a976d558a4378dd8d186b9071f77b0d9a}} 
+\index{Organismo@{Organismo}!escribir@{escribir}}
+\index{escribir@{escribir}!Organismo@{Organismo}}
+\doxysubsubsection{\texorpdfstring{escribir()}{escribir()}}
+{\footnotesize\ttfamily void Organismo\+::escribir (\begin{DoxyParamCaption}\item[{bool}]{estr }\end{DoxyParamCaption}) const}
+
+
+
+Operación de escritura. 
+
+\begin{DoxyPrecond}{Precondición}
+cierto 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondición}
+Se ha escrito el identificador del parámetro implícito y el número de rivales que ha destruido por el canal de salida estándard; si estr es cierto también se ha escrito su estructura celular 
+\end{DoxyPostcond}
+\begin{DoxyParagraph}{Coste}
+Lineal respecto al número de células del organismo escrito (si \char`\"{}estr\char`\"{} es cierto, ver comentario en el coste de la operación \char`\"{}lucha\+\_\+organismos\char`\"{}) 
+\end{DoxyParagraph}
+
+
+Definición en la línea \mbox{\hyperlink{Organismo_8cc_source_l00135}{135}} del archivo \mbox{\hyperlink{Organismo_8cc_source}{Organismo.\+cc}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00136 \{}
+\DoxyCodeLine{00137   \textcolor{comment}{// Escribimos los campos del organismo.  Un árbol de células se escribe}}
+\DoxyCodeLine{00138   \textcolor{comment}{// igual que un árbol de enteros, suponiendo que (como es el caso) exista}}
+\DoxyCodeLine{00139   \textcolor{comment}{// una operación para escribir células.}}
+\DoxyCodeLine{00140   cout << \textcolor{keywordtype}{id} << \textcolor{stringliteral}{"{} "{}} << \mbox{\hyperlink{classOrganismo_abb3e56487a080df544a6ff96e5e42520}{victimas}};}
+\DoxyCodeLine{00141   \textcolor{keywordflow}{if} (estr) \{}
+\DoxyCodeLine{00142     \mbox{\hyperlink{classOrganismo_a5ab26bf4286897ed99ebda39859bbf32}{escribir\_arbol\_celulas\_id}}(\mbox{\hyperlink{classOrganismo_a61023138644fc72610fc99189d3ba2ff}{celulas}});}
+\DoxyCodeLine{00143   \}}
+\DoxyCodeLine{00144   cout << endl;}
+\DoxyCodeLine{00145 \}}
+
+\end{DoxyCode}
+\mbox{\Hypertarget{classOrganismo_a5ab26bf4286897ed99ebda39859bbf32}\label{classOrganismo_a5ab26bf4286897ed99ebda39859bbf32}} 
+\index{Organismo@{Organismo}!escribir\_arbol\_celulas\_id@{escribir\_arbol\_celulas\_id}}
+\index{escribir\_arbol\_celulas\_id@{escribir\_arbol\_celulas\_id}!Organismo@{Organismo}}
+\doxysubsubsection{\texorpdfstring{escribir\_arbol\_celulas\_id()}{escribir\_arbol\_celulas\_id()}}
+{\footnotesize\ttfamily void Organismo\+::escribir\+\_\+arbol\+\_\+celulas\+\_\+id (\begin{DoxyParamCaption}\item[{const Bin\+Tree$<$ \mbox{\hyperlink{classCelula}{Celula}} $>$ \&}]{a }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+
+
+Operación de escritura de un árbol de células. 
+
+\begin{DoxyPrecond}{Precondición}
+cierto 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondición}
+Se ha escrito a por el canal de salida estándard 
+\end{DoxyPostcond}
+\begin{DoxyParagraph}{Coste}
+Lineal respecto al número de células del árbol escrito (ver comentario en el coste de la operación \char`\"{}lucha\+\_\+organismos\char`\"{}) 
+\end{DoxyParagraph}
+
+
+Definición en la línea \mbox{\hyperlink{Organismo_8cc_source_l00147}{147}} del archivo \mbox{\hyperlink{Organismo_8cc_source}{Organismo.\+cc}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00148 \{}
+\DoxyCodeLine{00149   \textcolor{keywordflow}{if} (not a.empty()) \{}
+\DoxyCodeLine{00150     \textcolor{comment}{//Celula aux = a.value();}}
+\DoxyCodeLine{00151     \mbox{\hyperlink{classOrganismo_a5ab26bf4286897ed99ebda39859bbf32}{escribir\_arbol\_celulas\_id}}(a.left());}
+\DoxyCodeLine{00152     cout << \textcolor{stringliteral}{"{} "{}};}
+\DoxyCodeLine{00153     a.value().escribir();}
+\DoxyCodeLine{00154     \mbox{\hyperlink{classOrganismo_a5ab26bf4286897ed99ebda39859bbf32}{escribir\_arbol\_celulas\_id}}(a.right());}
+\DoxyCodeLine{00155   \}}
+\DoxyCodeLine{00156 \}}
+
+\end{DoxyCode}
+\mbox{\Hypertarget{classOrganismo_ae498385e40b42c4e9b11226befd6e4c6}\label{classOrganismo_ae498385e40b42c4e9b11226befd6e4c6}} 
+\index{Organismo@{Organismo}!incrementar\_victimas@{incrementar\_victimas}}
+\index{incrementar\_victimas@{incrementar\_victimas}!Organismo@{Organismo}}
+\doxysubsubsection{\texorpdfstring{incrementar\_victimas()}{incrementar\_victimas()}}
+{\footnotesize\ttfamily void Organismo\+::incrementar\+\_\+victimas (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Modificadora del número de víctimas. 
+
+\begin{DoxyPrecond}{Precondición}
+cierto 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondición}
+El parámetro implícito pasa a tener una víctima más en su cuenta 
+\end{DoxyPostcond}
+\begin{DoxyParagraph}{Coste}
+Constante ~\newline
+ 
+\end{DoxyParagraph}
+
+
+Definición en la línea \mbox{\hyperlink{Organismo_8cc_source_l00018}{18}} del archivo \mbox{\hyperlink{Organismo_8cc_source}{Organismo.\+cc}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00019 \{}
+\DoxyCodeLine{00020   ++\mbox{\hyperlink{classOrganismo_abb3e56487a080df544a6ff96e5e42520}{victimas}};}
+\DoxyCodeLine{00021 \}}
+
+\end{DoxyCode}
+\mbox{\Hypertarget{classOrganismo_a189d611401e25f603103c420d0b62e23}\label{classOrganismo_a189d611401e25f603103c420d0b62e23}} 
+\index{Organismo@{Organismo}!leer@{leer}}
+\index{leer@{leer}!Organismo@{Organismo}}
+\doxysubsubsection{\texorpdfstring{leer()}{leer()}}
+{\footnotesize\ttfamily void Organismo\+::leer (\begin{DoxyParamCaption}\item[{int}]{N }\end{DoxyParamCaption})}
+
+
+
+Operación de lectura. 
+
+\begin{DoxyPrecond}{Precondición}
+N\texorpdfstring{$>$}{>}0; el canal estándar de entrada contiene un organismo formado por células de N parámetros 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondición}
+El parámetro implícito es el organismo tomado del canal de entrada estándar 
+\end{DoxyPostcond}
+\begin{DoxyParagraph}{Coste}
+Lineal respecto al número de células del organismo leído (ver comentario en el coste de la operación \char`\"{}lucha\+\_\+organismos\char`\"{}) 
+\end{DoxyParagraph}
+
+
+Definición en la línea \mbox{\hyperlink{Organismo_8cc_source_l00109}{109}} del archivo \mbox{\hyperlink{Organismo_8cc_source}{Organismo.\+cc}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00110 \{}
+\DoxyCodeLine{00111   \textcolor{comment}{// Esta operación simplemente lee la estructura celular del organismo e}}
+\DoxyCodeLine{00112   \textcolor{comment}{// inicializa el recuento de víctimas. Un árbol de células se lee igual que}}
+\DoxyCodeLine{00113   \textcolor{comment}{// un árbol de enteros. Suponemos que contamos con una marca de tipo Celula}}
+\DoxyCodeLine{00114   \textcolor{comment}{// para indicar que llegamos a un árbol vacío.}}
+\DoxyCodeLine{00115 }
+\DoxyCodeLine{00116   \textcolor{keywordflow}{if} (N<=0) \textcolor{keywordflow}{throw} PRO2Excepcio(\textcolor{stringliteral}{"{}Las celulas del organismo han de tener N parametros (N>0)"{}});}
+\DoxyCodeLine{00117 }
+\DoxyCodeLine{00118   \mbox{\hyperlink{classOrganismo_aa0ce27fb61041a40546fbd062efe84e7}{leer\_arbol\_celulas}}(N, \mbox{\hyperlink{classOrganismo_a61023138644fc72610fc99189d3ba2ff}{celulas}});}
+\DoxyCodeLine{00119   \mbox{\hyperlink{classOrganismo_a85a5d1b9d31fa209d1ed0d596dbbed61}{maligno}} = readbool();}
+\DoxyCodeLine{00120   \mbox{\hyperlink{classOrganismo_abb3e56487a080df544a6ff96e5e42520}{victimas}} = 0;}
+\DoxyCodeLine{00121 \}}
+
+\end{DoxyCode}
+\mbox{\Hypertarget{classOrganismo_aa0ce27fb61041a40546fbd062efe84e7}\label{classOrganismo_aa0ce27fb61041a40546fbd062efe84e7}} 
+\index{Organismo@{Organismo}!leer\_arbol\_celulas@{leer\_arbol\_celulas}}
+\index{leer\_arbol\_celulas@{leer\_arbol\_celulas}!Organismo@{Organismo}}
+\doxysubsubsection{\texorpdfstring{leer\_arbol\_celulas()}{leer\_arbol\_celulas()}}
+{\footnotesize\ttfamily void Organismo\+::leer\+\_\+arbol\+\_\+celulas (\begin{DoxyParamCaption}\item[{int}]{N,  }\item[{Bin\+Tree$<$ \mbox{\hyperlink{classCelula}{Celula}} $>$ \&}]{a }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+
+
+Operación de lectura de un árbol de células. 
+
+\begin{DoxyPrecond}{Precondición}
+N \texorpdfstring{$>$}{>} 0; a es vacío 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondición}
+a contiene el árbol de células leído de la entrada 
+\end{DoxyPostcond}
+\begin{DoxyParagraph}{Coste}
+Lineal respecto al número de células del árbol leído (ver comentario en el coste de la operación \char`\"{}lucha\+\_\+organismos\char`\"{}) 
+\end{DoxyParagraph}
+
+
+Definición en la línea \mbox{\hyperlink{Organismo_8cc_source_l00123}{123}} del archivo \mbox{\hyperlink{Organismo_8cc_source}{Organismo.\+cc}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00124 \{}
+\DoxyCodeLine{00125   BinTree<Celula> a1, a2;}
+\DoxyCodeLine{00126   \mbox{\hyperlink{classCelula}{Celula}} c;}
+\DoxyCodeLine{00127   c.\mbox{\hyperlink{classCelula_a5124ea0c0da24dfc295dcc428652ee43}{leer}}(N);}
+\DoxyCodeLine{00128   \textcolor{keywordflow}{if} (not c.\mbox{\hyperlink{classCelula_a5df4eb2a36c5b638bc20df133b00e53d}{es\_vacia}}()) \{}
+\DoxyCodeLine{00129     \mbox{\hyperlink{classOrganismo_aa0ce27fb61041a40546fbd062efe84e7}{leer\_arbol\_celulas}}(N, a1);}
+\DoxyCodeLine{00130     \mbox{\hyperlink{classOrganismo_aa0ce27fb61041a40546fbd062efe84e7}{leer\_arbol\_celulas}}(N, a2);}
+\DoxyCodeLine{00131     a=BinTree<Celula>(c, a1, a2);}
+\DoxyCodeLine{00132   \}}
+\DoxyCodeLine{00133 \}}
+
+\end{DoxyCode}
+\mbox{\Hypertarget{classOrganismo_ade19332be2c0113505ec49cc03b4e9a8}\label{classOrganismo_ade19332be2c0113505ec49cc03b4e9a8}} 
+\index{Organismo@{Organismo}!lucha\_arboles@{lucha\_arboles}}
+\index{lucha\_arboles@{lucha\_arboles}!Organismo@{Organismo}}
+\doxysubsubsection{\texorpdfstring{lucha\_arboles()}{lucha\_arboles()}}
+{\footnotesize\ttfamily pair$<$ int, int $>$ Organismo\+::lucha\+\_\+arboles (\begin{DoxyParamCaption}\item[{const Bin\+Tree$<$ \mbox{\hyperlink{classCelula}{Celula}} $>$ \&}]{a1,  }\item[{const Bin\+Tree$<$ \mbox{\hyperlink{classCelula}{Celula}} $>$ \&}]{a2 }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+
+
+Lucha de dos árboles de células. 
+
+\begin{DoxyPrecond}{Precondición}
+a1 y a2 son simétricos y están compuestos por células con el mismo número de parámetros; a1 = A1; a2 = A2 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondición}
+El primer componente del resultado es el número de células de A1 que vencen a su correspondiente en A2; el segundo es el número de células de A2 que vencen a su correspondiente en A1 
+\end{DoxyPostcond}
+\begin{DoxyParagraph}{Coste}
+Lineal respecto al número de células de A1 (ver comentario en el coste de la operación \char`\"{}lucha\+\_\+organismos\char`\"{}) ~\newline
+ 
+\end{DoxyParagraph}
+
+
+Definición en la línea \mbox{\hyperlink{Organismo_8cc_source_l00067}{67}} del archivo \mbox{\hyperlink{Organismo_8cc_source}{Organismo.\+cc}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00068 \{}
+\DoxyCodeLine{00069   pair<int,int> n;}
+\DoxyCodeLine{00070 }
+\DoxyCodeLine{00071   \textcolor{keywordflow}{if} (a1.empty()) \{}
+\DoxyCodeLine{00072     n.first = 0; }
+\DoxyCodeLine{00073     n.second = 0;}
+\DoxyCodeLine{00074   \}}
+\DoxyCodeLine{00075   \textcolor{keywordflow}{else} \{}
+\DoxyCodeLine{00076     \textcolor{keywordtype}{int} nraiz = a1.value().lucha\_celulas(a2.value());}
+\DoxyCodeLine{00077     n.first = 0; }
+\DoxyCodeLine{00078     \textcolor{keywordflow}{if} (nraiz == 1) ++n.first;}
+\DoxyCodeLine{00079     n.second = 0;}
+\DoxyCodeLine{00080     \textcolor{keywordflow}{if} (nraiz == 2) ++n.second;}
+\DoxyCodeLine{00081     pair<int,int> na = \mbox{\hyperlink{classOrganismo_ade19332be2c0113505ec49cc03b4e9a8}{lucha\_arboles}}(a1.left(),a2.right());\textcolor{comment}{//fe1, fd2);}}
+\DoxyCodeLine{00082     \textcolor{comment}{//       HI1: na.first = número de células de hi(A1) que vencen a su }}
+\DoxyCodeLine{00083     \textcolor{comment}{//                       correspondiente en hd(A2);}}
+\DoxyCodeLine{00084     \textcolor{comment}{//            na.second = número de células de hd(A2) que vencen a su }}
+\DoxyCodeLine{00085     \textcolor{comment}{//                        correspondiente en hi(A1)}}
+\DoxyCodeLine{00086     pair<int,int> nb = \mbox{\hyperlink{classOrganismo_ade19332be2c0113505ec49cc03b4e9a8}{lucha\_arboles}}(a2.left(),a1.right());\textcolor{comment}{//fd1, fe2);}}
+\DoxyCodeLine{00087     \textcolor{comment}{//       HI2: nb.first = número de células de hd(A1) que vencen a su }}
+\DoxyCodeLine{00088     \textcolor{comment}{//                       correspondiente en hi(A2);}}
+\DoxyCodeLine{00089     \textcolor{comment}{//            nb.second = número de células de hi(A2) que vencen a su }}
+\DoxyCodeLine{00090     \textcolor{comment}{//                        correspondiente en hd(A1)}}
+\DoxyCodeLine{00091     n.first += na.first + nb.first;}
+\DoxyCodeLine{00092     n.second += nb.second + na.second;}
+\DoxyCodeLine{00093   \}}
+\DoxyCodeLine{00094   \textcolor{keywordflow}{return} n;}
+\DoxyCodeLine{00095 \}}
+
+\end{DoxyCode}
+\mbox{\Hypertarget{classOrganismo_a688df2e6328b6cd8a7a0e28f449f3f5b}\label{classOrganismo_a688df2e6328b6cd8a7a0e28f449f3f5b}} 
+\index{Organismo@{Organismo}!lucha\_organismos@{lucha\_organismos}}
+\index{lucha\_organismos@{lucha\_organismos}!Organismo@{Organismo}}
+\doxysubsubsection{\texorpdfstring{lucha\_organismos()}{lucha\_organismos()}}
+{\footnotesize\ttfamily int Organismo\+::lucha\+\_\+organismos (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classOrganismo}{Organismo}} \&}]{o2 }\end{DoxyParamCaption}) const}
+
+
+
+Consultora del resultado de la lucha entre dos organismos. 
+
+\begin{DoxyPrecond}{Precondición}
+El parámetro implícito (o1) y o2 están compuestos por células con el mismo número de parámetros 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondición}
+Retorna el resultado de la lucha entre o1 y o2, que vale 0 si y solo si o1 y o2 resultan destruidos; 1 si y solo si o1 resulta destruido y o2 no; 2 si y solo si o1 no resulta destruido y o2 sí; 3 si y solo si ni o1 ni o2 resultan destruidos 
+\end{DoxyPostcond}
+\begin{DoxyParagraph}{Coste}
+Lineal respecto al mínimo del número de células del p.\+i. y o2 (el coste de tratar una célula es lineal respecto a su número de parámetros) 
+\end{DoxyParagraph}
+
+
+Definición en la línea \mbox{\hyperlink{Organismo_8cc_source_l00028}{28}} del archivo \mbox{\hyperlink{Organismo_8cc_source}{Organismo.\+cc}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00029 \{}
+\DoxyCodeLine{00030   \textcolor{comment}{// Ésta es la operación más importante del módulo. Dados dos organismos, hay}}
+\DoxyCodeLine{00031   \textcolor{comment}{// que decidir primero si van a luchar de verdad o no, es decir, si sus}}
+\DoxyCodeLine{00032   \textcolor{comment}{// estructuras celulares son simétricas o no. Por eso, introducimos la}}
+\DoxyCodeLine{00033   \textcolor{comment}{// operación auxiliar "{}simetricos"{} en la parte privada.  Notad que en la}}
+\DoxyCodeLine{00034   \textcolor{comment}{// cabecera de la operación "{}simetricos"{} decimos que los parámetros han de}}
+\DoxyCodeLine{00035   \textcolor{comment}{// ser árboles de Celula, pero la operación es independiente del tipo de los}}
+\DoxyCodeLine{00036   \textcolor{comment}{// elementos del árbol, ya que éstos nunca se llegan a consultar.  Asímismo,}}
+\DoxyCodeLine{00037   \textcolor{comment}{// debemos disponer de otra operación que aplique las luchas de las células}}
+\DoxyCodeLine{00038   \textcolor{comment}{// de dos árboles, sabiendo que son simétricos. Aquí sí es relevante el}}
+\DoxyCodeLine{00039   \textcolor{comment}{// hecho de que los árboles sean de células. Esta nueva operación privada se}}
+\DoxyCodeLine{00040   \textcolor{comment}{// llama "{}lucha\_arboles"{}.}}
+\DoxyCodeLine{00041 }
+\DoxyCodeLine{00042   \textcolor{keywordtype}{int} n;}
+\DoxyCodeLine{00043   \textcolor{keywordflow}{if} (\mbox{\hyperlink{classOrganismo_ab23431106c600e47b6666b5136b1355a}{simetricos}}(\mbox{\hyperlink{classOrganismo_a61023138644fc72610fc99189d3ba2ff}{celulas}}, o2.\mbox{\hyperlink{classOrganismo_a61023138644fc72610fc99189d3ba2ff}{celulas}})) \{      }
+\DoxyCodeLine{00044     pair<int, int> m = \mbox{\hyperlink{classOrganismo_ade19332be2c0113505ec49cc03b4e9a8}{lucha\_arboles}}(\mbox{\hyperlink{classOrganismo_a61023138644fc72610fc99189d3ba2ff}{celulas}}, o2.\mbox{\hyperlink{classOrganismo_a61023138644fc72610fc99189d3ba2ff}{celulas}});}
+\DoxyCodeLine{00045     \textcolor{keywordflow}{if} (m.first == m.second) n = 0;}
+\DoxyCodeLine{00046     \textcolor{keywordflow}{else} \textcolor{keywordflow}{if} (m.first < m.second) n = 1;}
+\DoxyCodeLine{00047     \textcolor{keywordflow}{else} n = 2; \textcolor{comment}{// m.first > m.second}}
+\DoxyCodeLine{00048   \}}
+\DoxyCodeLine{00049   \textcolor{keywordflow}{else} n = 3;}
+\DoxyCodeLine{00050   \textcolor{keywordflow}{return} n;}
+\DoxyCodeLine{00051 \}}
+
+\end{DoxyCode}
+\mbox{\Hypertarget{classOrganismo_a67b5eb103c0fafc294e5068fee57513c}\label{classOrganismo_a67b5eb103c0fafc294e5068fee57513c}} 
+\index{Organismo@{Organismo}!num\_victimas@{num\_victimas}}
+\index{num\_victimas@{num\_victimas}!Organismo@{Organismo}}
+\doxysubsubsection{\texorpdfstring{num\_victimas()}{num\_victimas()}}
+{\footnotesize\ttfamily int Organismo\+::num\+\_\+victimas (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Consultora del número de víctimas. 
+
+\begin{DoxyPrecond}{Precondición}
+cierto 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondición}
+El resultado es el número de organismos destruidos por el parámetro implícito 
+\end{DoxyPostcond}
+\begin{DoxyParagraph}{Coste}
+Constante 
+\end{DoxyParagraph}
+
+
+Definición en la línea \mbox{\hyperlink{Organismo_8cc_source_l00103}{103}} del archivo \mbox{\hyperlink{Organismo_8cc_source}{Organismo.\+cc}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00104 \{}
+\DoxyCodeLine{00105   \textcolor{comment}{// Devuelve el valor del campo "{}victimas"{} del organismo correspondiente.}}
+\DoxyCodeLine{00106   \textcolor{keywordflow}{return} \mbox{\hyperlink{classOrganismo_abb3e56487a080df544a6ff96e5e42520}{victimas}};}
+\DoxyCodeLine{00107 \}}
+
+\end{DoxyCode}
+\mbox{\Hypertarget{classOrganismo_ab23431106c600e47b6666b5136b1355a}\label{classOrganismo_ab23431106c600e47b6666b5136b1355a}} 
+\index{Organismo@{Organismo}!simetricos@{simetricos}}
+\index{simetricos@{simetricos}!Organismo@{Organismo}}
+\doxysubsubsection{\texorpdfstring{simetricos()}{simetricos()}}
+{\footnotesize\ttfamily bool Organismo\+::simetricos (\begin{DoxyParamCaption}\item[{const Bin\+Tree$<$ \mbox{\hyperlink{classCelula}{Celula}} $>$ \&}]{a1,  }\item[{const Bin\+Tree$<$ \mbox{\hyperlink{classCelula}{Celula}} $>$ \&}]{a2 }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+
+
+Comprobación de simetría de dos árboles. 
+
+\begin{DoxyPrecond}{Precondición}
+a1 = A1; a2 = A2 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondición}
+El resultado indica si A1 y A2 son simétricos 
+\end{DoxyPostcond}
+\begin{DoxyParagraph}{Coste}
+Lineal respecto al mínimo del número de células de A1 y A2 (ver comentario en el coste de la operación \char`\"{}lucha\+\_\+organismos\char`\"{}) 
+\end{DoxyParagraph}
+
+
+Definición en la línea \mbox{\hyperlink{Organismo_8cc_source_l00053}{53}} del archivo \mbox{\hyperlink{Organismo_8cc_source}{Organismo.\+cc}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00054 \{}
+\DoxyCodeLine{00055   \textcolor{keywordtype}{bool} b;}
+\DoxyCodeLine{00056   \textcolor{keywordflow}{if} (a1.empty() or a2.empty()) b = a1.empty() and a2.empty();}
+\DoxyCodeLine{00057   \textcolor{keywordflow}{else} \{}
+\DoxyCodeLine{00058     b=\mbox{\hyperlink{classOrganismo_ab23431106c600e47b6666b5136b1355a}{simetricos}}(a1.left(),a2.right());}
+\DoxyCodeLine{00059     \textcolor{comment}{// HI1: b indica si hi(A1) y hd(A2) son simétricos}}
+\DoxyCodeLine{00060     \textcolor{keywordflow}{if} (b) \{ b=\mbox{\hyperlink{classOrganismo_ab23431106c600e47b6666b5136b1355a}{simetricos}}(a2.left(),a1.right());}
+\DoxyCodeLine{00061              \textcolor{comment}{// HI2: b indica si hd(A1) y hi(A2) son simétricos}}
+\DoxyCodeLine{00062     \}}
+\DoxyCodeLine{00063   \}}
+\DoxyCodeLine{00064   \textcolor{keywordflow}{return} b;}
+\DoxyCodeLine{00065 \}}
+
+\end{DoxyCode}
+
+
+\doxysubsection{Documentación de los datos miembro}
+\mbox{\Hypertarget{classOrganismo_a61023138644fc72610fc99189d3ba2ff}\label{classOrganismo_a61023138644fc72610fc99189d3ba2ff}} 
+\index{Organismo@{Organismo}!celulas@{celulas}}
+\index{celulas@{celulas}!Organismo@{Organismo}}
+\doxysubsubsection{\texorpdfstring{celulas}{celulas}}
+{\footnotesize\ttfamily Bin\+Tree$<$\mbox{\hyperlink{classCelula}{Celula}}$>$ Organismo\+::celulas\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Estructura celular del organismo. 
+
+
+
+Definición en la línea \mbox{\hyperlink{Organismo_8hh_source_l00037}{37}} del archivo \mbox{\hyperlink{Organismo_8hh_source}{Organismo.\+hh}}.
+
+\mbox{\Hypertarget{classOrganismo_a30be1823d3711fec651a5a4b1dc1cee5}\label{classOrganismo_a30be1823d3711fec651a5a4b1dc1cee5}} 
+\index{Organismo@{Organismo}!id@{id}}
+\index{id@{id}!Organismo@{Organismo}}
+\doxysubsubsection{\texorpdfstring{id}{id}}
+{\footnotesize\ttfamily int Organismo\+::id\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Identificador del organismo. 
+
+
+
+Definición en la línea \mbox{\hyperlink{Organismo_8hh_source_l00039}{39}} del archivo \mbox{\hyperlink{Organismo_8hh_source}{Organismo.\+hh}}.
+
+\mbox{\Hypertarget{classOrganismo_a85a5d1b9d31fa209d1ed0d596dbbed61}\label{classOrganismo_a85a5d1b9d31fa209d1ed0d596dbbed61}} 
+\index{Organismo@{Organismo}!maligno@{maligno}}
+\index{maligno@{maligno}!Organismo@{Organismo}}
+\doxysubsubsection{\texorpdfstring{maligno}{maligno}}
+{\footnotesize\ttfamily bool Organismo\+::maligno\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Indica si es maligno (true) o defensivo (false) 
+
+
+
+Definición en la línea \mbox{\hyperlink{Organismo_8hh_source_l00041}{41}} del archivo \mbox{\hyperlink{Organismo_8hh_source}{Organismo.\+hh}}.
+
+\mbox{\Hypertarget{classOrganismo_abb3e56487a080df544a6ff96e5e42520}\label{classOrganismo_abb3e56487a080df544a6ff96e5e42520}} 
+\index{Organismo@{Organismo}!victimas@{victimas}}
+\index{victimas@{victimas}!Organismo@{Organismo}}
+\doxysubsubsection{\texorpdfstring{victimas}{victimas}}
+{\footnotesize\ttfamily int Organismo\+::victimas\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Número de víctimas del organismo. 
+
+
+
+Definición en la línea \mbox{\hyperlink{Organismo_8hh_source_l00043}{43}} del archivo \mbox{\hyperlink{Organismo_8hh_source}{Organismo.\+hh}}.
+
+
+
+La documentación para esta clase fue generada a partir de los siguientes ficheros\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{Organismo_8hh}{Organismo.\+hh}}\item 
+\mbox{\hyperlink{Organismo_8cc}{Organismo.\+cc}}\end{DoxyCompactItemize}
