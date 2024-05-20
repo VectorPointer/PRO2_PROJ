@@ -1,0 +1,112 @@
+#ls
+#ec d
+2 0 2
+7 2 0
+16 50
+#ec c
+2 0 1
+7 1 0
+8 25
+#hv
+          a
+          |
+      ---- ----
+     |         |
+     b         d
+     |         |
+ ----           ----
+|                   |
+c                   e
+                    |
+                     ----
+                         |
+                         f
+
+Entrando a nodo: a profundidad: 0
+Entrando a nodo: b profundidad: 1
+Entrando a nodo: c profundidad: 2
+nodo: c vende? si
+no vende izquierda
+no vende derecha
+c p_izq: 3 p_der: 3
+Condicion --------------------------Nodo c
+nodo: b vende? si
+no vende derecha
+b p_izq: 3 p_der: 2
+Condicion --------------------------Nodo b
+Entrando a nodo: d profundidad: 1
+Entrando a nodo: e profundidad: 2
+Barco sin capacidad e profundidad: 2
+nodo: d vende? si
+no vende izquierda
+no vende derecha
+d p_izq: 2 p_der: 2
+Condicion --------------------------Nodo d
+nodo: a vende? si
+a p_izq: 3 p_der: 2
+Condicion --------------------------Nodo a
+Entrada al condicional
+2
+#eb
+7 1 2 1
+d
+#ec d
+2 1 2
+7 1 0
+14 38
+#ec c
+2 0 1
+7 1 0
+8 25
+#hv
+          a
+          |
+      ---- ----
+     |         |
+     b         d
+     |         |
+ ----           ----
+|                   |
+c                   e
+                    |
+                     ----
+                         |
+                         f
+
+Entrando a nodo: a profundidad: 0
+Entrando a nodo: b profundidad: 1
+Entrando a nodo: c profundidad: 2
+nodo: c vende? si
+no vende izquierda
+no vende derecha
+c p_izq: 3 p_der: 3
+Condicion --------------------------Nodo c
+nodo: b vende? si
+no vende derecha
+b p_izq: 3 p_der: 2
+Condicion --------------------------Nodo b
+Entrando a nodo: d profundidad: 1
+Entrando a nodo: e profundidad: 2
+Barco sin capacidad e profundidad: 2
+nodo: d vende? si
+no vende izquierda
+no vende derecha
+d p_izq: 2 p_der: 2
+Condicion --------------------------Nodo d
+nodo: a vende? si
+a p_izq: 3 p_der: 2
+Condicion --------------------------Nodo a
+Entrada al condicional
+2
+#eb
+7 1 2 1
+d
+d
+#ec d
+2 2 2
+7 0 0
+12 26
+#ec c
+2 0 1
+7 1 0
+8 25

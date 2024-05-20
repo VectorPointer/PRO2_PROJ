@@ -55,7 +55,7 @@ private:
         \post Se leerá el arbol que representa el rio. 
         Se calculará la ruta que debe seguir el barco para comprar y vender el mayor número posible de productos.
     */
-    void calcular_ruta(Barco& b, const BinTree<string>& t, list<string>& l, int& p_sold_out, int& p_nodo, bool& vende);
+    void calcular_ruta(Barco& b, const BinTree<string>& t, list<map<string, Ciudad>::iterator>& l, int& p_sold_out, int& p_nodo, bool& vende);
 
 public:
     // Constructor

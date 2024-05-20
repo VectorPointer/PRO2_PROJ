@@ -157,20 +157,20 @@ void Cuenca::ciudad_comercia(Ciudad& c, int id, int& cant, const CjtProductos& p
 void Cuenca::hacer_viaje(Barco& b, const CjtProductos& prod) {
     // Devuelve la lista de ciudades por las que comercia
     Barco b_aux = b;
-    list<string> l;
+    list<It> l;
     int size = -1;
     int p_nodo = 0;
     bool vende = false;
     calcular_ruta(b_aux, rio, l, size, p_nodo, vende);
     cout << b.c_comprar() + b.c_vender() - (b_aux.c_comprar() + b_aux.c_vender()) << endl;
     // añade la ultima ciudad a la lista de viajes
-    if (not l.empty()) b.viajar(l.back());
+    if (not l.empty()) b.viajar(l.back()->first);
 
     int c_comprar = b.c_comprar();
     int c_vender = b.c_vender();
-    for (list<string>::iterator it = l.begin(); it != l.end(); ++it) {
-        string id_ciudad = *it;
-        It mit = cjtCiudades.find(id_ciudad);
+
+    for (list<It>::iterator it = l.begin(); it != l.end(); ++it) {
+        It mit = *it;
         if (mit->second.esta_prod(b.id_comprar())) {
             ciudad_comercia(mit->second, b.id_comprar(), c_comprar, prod, true);
         }
@@ -195,7 +195,7 @@ void Cuenca::barco_comercia(Barco& b, pair<int, int> tengo_necesito, bool comp_v
 
 // Pre: todas las ciudades del rio tienen que estar en cjtCiudades
 // Post: devuelve una lista de todas las ciudades en las que comercia
-void Cuenca::calcular_ruta(Barco& b, const BinTree<string>& t, list<string>& l, int& p_sold_out, int& p_nodo, bool& vende) {
+void Cuenca::calcular_ruta(Barco& b, const BinTree<string>& t, list<It>& l, int& p_sold_out, int& p_nodo, bool& vende) {
     if (t.empty()) return;
     if (b.c_comprar() == 0 and b.c_vender() == 0) {
         p_sold_out = p_nodo;
@@ -204,8 +204,7 @@ void Cuenca::calcular_ruta(Barco& b, const BinTree<string>& t, list<string>& l, 
     if (p_sold_out != -1 and p_sold_out <= p_nodo) return;
     int cant_prev = b.c_comprar() + b.c_vender();
     // Comercia con el nodo actual
-    string id_ciudad = t.value();
-    It it = cjtCiudades.find(id_ciudad);
+    It it = cjtCiudades.find(t.value());
     if (it->second.esta_prod(b.id_comprar())) {
         pair<int, int> tengo_necesito = it->second.tengo_necesito(b.id_comprar());
         barco_comercia(b, tengo_necesito, true);
@@ -216,27 +215,28 @@ void Cuenca::calcular_ruta(Barco& b, const BinTree<string>& t, list<string>& l, 
     }
     int cant = b.c_comprar() + b.c_vender();
     if (cant < cant_prev) {
-        l.push_back(id_ciudad);
+        l.push_back(it);
         vende = true;
     }
-    
-    ++p_nodo;
+
     // Viajar a la siguente cuidad
     Barco b1 = b;
-    list<string> l1 = l;
-    int p_nodo1 = p_nodo;
+    list<It> l1 = l;
     int p_prev = p_nodo;
+    ++p_nodo;
+    int p_nodo1 = p_nodo;
     bool v = false;
     bool v1 = false;
     calcular_ruta(b, t.left(), l, p_sold_out, p_nodo, v);
     calcular_ruta(b1, t.right(), l1, p_sold_out, p_nodo1, v1);
+    if (v or v1) vende = true;
     if (not v) p_nodo = p_prev;
     if (not v1) p_nodo1 = p_prev;
 
     // Cantidad comerciada
     int vendido1 = cant - (b.c_comprar() + b.c_vender());
     int vendido2 = cant - (b1.c_comprar() + b1.c_vender());
-    
+
     if (vendido1 < vendido2 or (vendido1 == vendido2 and p_nodo > p_nodo1)) {
         l = l1;
         b = b1;

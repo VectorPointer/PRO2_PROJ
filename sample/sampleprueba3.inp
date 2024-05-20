@@ -22,23 +22,23 @@ f
 7 1
 2 1
 ls
-e
+d
 2
-2 4 6
-7 3 1
+2 0 2
+7 2 0
 c
 2
-2 5 6
-7 3 2
+2 0 1
+7 1 0
 #
-ec e
+ec d
 ec c
 hv
 eb
-ec e
+ec d
 ec c
 hv
 eb
-ec e
+ec d
 ec c
 fin
