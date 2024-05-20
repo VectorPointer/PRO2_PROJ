@@ -155,10 +155,6 @@ void Cuenca::ciudad_comercia(Ciudad& c, int id, int& cant, const CjtProductos& p
 
 // Pre: todas las ciudades del rio deben estar en cjtCiudades
 void Cuenca::hacer_viaje(Barco& b, const CjtProductos& prod) {
-    if (rio.empty()) {
-        cout << 0 << endl;
-        return;
-    }
     // Devuelve la lista de ciudades por las que comercia
     Barco b_aux = b;
     list<string> l;
@@ -169,7 +165,7 @@ void Cuenca::hacer_viaje(Barco& b, const CjtProductos& prod) {
     cout << b.c_comprar() + b.c_vender() - (b_aux.c_comprar() + b_aux.c_vender()) << endl;
     // añade la ultima ciudad a la lista de viajes
     if (not l.empty()) b.viajar(l.back());
-    // necesario para la funcion ciudad_comerciar ya que incluye c.comprar_vender()
+
     int c_comprar = b.c_comprar();
     int c_vender = b.c_vender();
     for (list<string>::iterator it = l.begin(); it != l.end(); ++it) {
