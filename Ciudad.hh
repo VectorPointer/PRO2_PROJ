@@ -87,13 +87,6 @@ public:
         \pre <em>cierto</em>
         \post Se leerá el identificador de un producto. Si la ciudad no tiene el producto se escribirá un mensaje de error. Si lo tiene, se escribirá la cantidad que tiene y la cantidad que necesita.
     */
-    bool esta_prod(int id_prod) const;
-
-    /** @brief Consulta un producto de la ciudad
-
-        \pre <em>cierto</em>
-        \post Se leerá el identificador de un producto. Si la ciudad no tiene el producto se escribirá un mensaje de error. Si lo tiene, se escribirá la cantidad que tiene y la cantidad que necesita.
-    */
     void consultar_prod(int id_prod) const;
 
     /** @brief Escribe el peso y el volumen total de los productos almacenados

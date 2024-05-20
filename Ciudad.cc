@@ -34,7 +34,8 @@ void Ciudad::escribir_ciudad() const{
 }
 
 void Ciudad::poner_prod(int id_prod, pair<int, int> tengo_necesito, pair<int, int> peso_volumen) {
-    if (esta_prod(id_prod)) {
+    It it = inventario.find(id_prod);
+    if (it != inventario.end()) {
         cout << "error: la ciudad ya tiene el producto" << endl;
         return;
     }
@@ -45,23 +46,26 @@ void Ciudad::poner_prod(int id_prod, pair<int, int> tengo_necesito, pair<int, in
 }
 
 void Ciudad::modificar_prod(int id_prod, pair<int, int> tengo_necesito, pair<int, int> peso_volumen) {
-    if (not esta_prod(id_prod)) {
+    It it = inventario.find(id_prod);
+    if (it == inventario.end()) {
         cout << "error: la ciudad no tiene el producto" << endl;
         return;
     }
-    int diferencia = tengo_necesito.first - inventario[id_prod].first;
+    // modifica el peso y el volumen de la cantidad que tiene
+    int diferencia = tengo_necesito.first - it->second.first;
     peso_total += diferencia*peso_volumen.first;
     volumen_total += diferencia*peso_volumen.second;
-    inventario[id_prod] = tengo_necesito;
+    it->second = tengo_necesito;
     escribir_pv_total();
 }
 
 void Ciudad::quitar_prod(int id_prod, pair<int, int> peso_volumen) {
-    if (not esta_prod(id_prod)) {
+    It it = inventario.find(id_prod);
+    if (it == inventario.end()) {
         cout << "error: la ciudad no tiene el producto" << endl;
         return;
     }
-    int decremento = inventario[id_prod].first;
+    int decremento = it->second.first;
     peso_total -= decremento*peso_volumen.first;
     volumen_total -= decremento*peso_volumen.second;
     inventario.erase(id_prod);
@@ -77,11 +81,6 @@ void Ciudad::consultar_prod(int id_prod) const{
     cout << it->second.first << ' ' << it->second.second << endl;
 }
 
-bool Ciudad::esta_prod(int id_prod) const{
-    cIt it = inventario.find(id_prod);
-    return it != inventario.end();
-}
-
 void Ciudad::escribir_pv_total() const{
     cout << peso_total << ' ' << volumen_total << endl;
 }
@@ -89,11 +88,14 @@ void Ciudad::escribir_pv_total() const{
 // Pre: existe el producto en la ciudad
 pair<int, int> Ciudad::tengo_necesito(int id_prod) const{
     cIt it = inventario.find(id_prod);
+    if (it == inventario.end()) return {0, 0};
     return it->second;
 }
 
 void Ciudad::comprar_vender(int id_prod, int cant, pair<int, int> peso_volumen) {
-    inventario[id_prod].first += cant;
+    It it = inventario.find(id_prod);
+    if (it == inventario.end()) return;
+    it->second.first += cant;
     peso_total += cant*peso_volumen.first;
     volumen_total += cant*peso_volumen.second;
 }
