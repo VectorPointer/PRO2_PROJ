@@ -26,6 +26,12 @@ private:
     BinTree<string> rio;    // id_ciudad
     map<string, Ciudad> cjtCiudades;
 
+    /** @brief Comercia entre una ciudad y el barco
+        \pre <em>cierto</em>
+        \post Se leerá un par de enteros que representan la cantidad de productos que se quieren comerciar. Si se puede comerciar, se actualizará el inventario de la ciudad.
+    */
+    void ciudad_comercia(Ciudad& c, int id, int& cant, const CjtProductos& prod, bool comprar_vender);
+
     /** @brief Calcula la ruta que debe seguir el barco
         \pre <em>cierto</em>
         \post Se leerá el arbol que representa el rio. Se calculará la ruta que debe seguir el barco para comerciar con todas las ciudades del rio.
@@ -45,11 +51,16 @@ private:
     */
 
     struct velero {
-        pair<int, int> comprar;
-        pair<int, int> vender;
+        pair<int, int> compra;
+        pair<int, int> vende;
     };
 
-    void calcular_ruta(velero& v, const BinTree<string>& t, list<map<string, Ciudad>::iterator>& l, int& p_sold_out, int& p_nodo, bool& vende);
+    struct viaje {
+        map<string, Ciudad>::iterator it;
+        int b_compra;
+        int b_vende;
+    };
+    void calcular_ruta(velero& v, const BinTree<string>& t, vector<viaje>& l, int& p_sold_out, int& p_nodo, bool& vende);
 
 public:
     // Constructor

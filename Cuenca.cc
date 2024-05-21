@@ -145,90 +145,80 @@ void Cuenca::red(const BinTree<string>& t, const CjtProductos& prod, Ciudad& c) 
 void Cuenca::hacer_viaje(Barco& b, const CjtProductos& prod) {
     // Devuelve la lista de ciudades por las que comercia
     velero v;
-    v.comprar = {b.id_comprar(), b.c_comprar()};
-    v.vender = {b.id_vender(), b.c_vender()};
-    list<It> l;
+    v.compra = {b.id_comprar(), b.c_comprar()};
+    v.vende = {b.id_vender(), b.c_vender()};
+    vector<viaje> l;
     int p_sold_out = -1;
     int p_nodo = 0;
     bool vende = false;
-    rio.setOutputFormat(BinTree<string>::VISUALFORMAT);
-    cout << rio << endl;
     calcular_ruta(v, rio, l, p_sold_out, p_nodo, vende);
-    cout << b.c_comprar() + b.c_vender() - (v.comprar.second + v.vender.second) << endl;
+    cout << b.c_comprar() + b.c_vender() - (v.compra.second + v.vende.second) << endl;
     // añade la ultima ciudad a la lista de viajes
-    if (not l.empty()) b.viajar(l.back()->first);
+    if (not l.empty()) b.viajar(l.back().it->first);
 
-    int id_comprar = b.id_vender();
-    int id_vender = b.id_comprar();
-    int c_comprar = b.c_vender();
-    int c_vender = b.c_comprar();
-
-    for (list<It>::const_iterator it = l.begin(); it != l.end(); ++it) {
-        It mit = *it;
-
-        pair<int, int> tengo_necesito_comp = mit->second.tengo_necesito(id_comprar);
-        pair<int, int> tengo_necesito_vend = mit->second.tengo_necesito(id_vender);
-
-        int sobra_comp = tengo_necesito_comp.first - tengo_necesito_comp.second;
-        int sobra_vend = tengo_necesito_vend.first - tengo_necesito_vend.second;
-
-        if (sobra_comp < 0) mit->second.Ciudad::comprar_vender(id_comprar, min(c_comprar, abs(sobra_comp)), prod.consultar_par(id_comprar));
-        if (sobra_vend > 0) mit->second.Ciudad::comprar_vender(id_vender, -min(c_vender, abs(sobra_vend)), prod.consultar_par(id_vender));
+    for (int i = 0; i < l.size(); ++i) {
+        It mit = l[i].it;
+        mit->second.Ciudad::comprar_vender(b.id_comprar(), -l[i].b_compra, prod.consultar_par(b.id_comprar()));
+        mit->second.Ciudad::comprar_vender(b.id_vender(), l[i].b_vende, prod.consultar_par(b.id_vender()));
     }
 }
 
 // Pre: todas las ciudades del rio tienen que estar en cjtCiudades
 // Post: devuelve una lista de todas las ciudades en las que comercia
-void Cuenca::calcular_ruta(velero& v, const BinTree<string>& t, list<It>& l, int& p_sold_out, int& p_nodo, bool& comercia) {
+void Cuenca::calcular_ruta(velero& B, const BinTree<string>& t, vector<viaje>& l, int& p_sold_out, int& p_nodo, bool& vende) {
     if (t.empty()) return;
     if (p_sold_out != -1 and p_sold_out <= p_nodo) return;
-    if (v.comprar.second == 0 and v.vender.second == 0) {
+    if (B.compra.second == 0 and B.vende.second == 0) {
         p_sold_out = p_nodo;
         return;
     }
+    int c_comprar = B.compra.second;
+    int c_vender = B.vende.second;
+    int cant_prev = c_comprar + c_vender;
 
     // Comercia con el nodo actual
     It it = cjtCiudades.find(t.value());
 
-    pair<int, int> tengo_necesito_comp = it->second.tengo_necesito(v.comprar.first);
-    pair<int, int> tengo_necesito_vend = it->second.tengo_necesito(v.vender.first);
-
-    int cant_prev = v.comprar.second + v.vender.second;
+    pair<int, int> tengo_necesito_comp = it->second.tengo_necesito(B.compra.first);
+    pair<int, int> tengo_necesito_vend = it->second.tengo_necesito(B.vende.first);
 
     int sobra_comp = tengo_necesito_comp.first - tengo_necesito_comp.second;
     int sobra_vend = tengo_necesito_vend.first - tengo_necesito_vend.second;
 
-    if (sobra_comp > 0) v.comprar.second -= min(v.comprar.second, abs(sobra_comp));
-    if (sobra_vend < 0) v.vender.second -= min(v.vender.second, abs(sobra_vend));
+    if (sobra_comp > 0) B.compra.second -= min(B.compra.second, abs(sobra_comp));
+    if (sobra_vend < 0) B.vende.second -= min(B.vende.second, abs(sobra_vend));
     
-    int cant = v.comprar.second + v.vender.second;
+    int cant = B.compra.second + B.vende.second;
     if (cant < cant_prev) {
-        l.push_back(it);
-        comercia = true;
-        cout << t.value() << " comerciado: " << cant_prev - cant << endl;
+        viaje v;
+        v.it = it;
+        v.b_compra = c_comprar - B.compra.second;
+        v.b_vende = c_vender - B.vende.second;
+        l.push_back(v);
+        vende = true;
     }
 
     // Viajar a la siguente cuidad
-    velero v1 = v;
-    list<It> l1 = l;
+    velero B1 = B;
+    vector<viaje> l1 = l;
     int p_prev = p_nodo;
     ++p_nodo;
     int p_nodo1 = p_nodo;
-    bool com = false;
-    bool com1 = false;
-    calcular_ruta(v, t.left(), l, p_sold_out, p_nodo, com);
-    calcular_ruta(v1, t.right(), l1, p_sold_out, p_nodo1, com1);
-    if (com or com1) comercia = true;
-    if (not com) p_nodo = p_prev;
-    if (not com1) p_nodo1 = p_prev;
+    bool v = false;
+    bool v1 = false;
+    calcular_ruta(B, t.left(), l, p_sold_out, p_nodo, v);
+    calcular_ruta(B1, t.right(), l1, p_sold_out, p_nodo1, v1);
+    if (v or v1) vende = true;
+    if (not v) p_nodo = p_prev;
+    if (not v1) p_nodo1 = p_prev;
 
     // Cantidad comerciada
-    int comerciado = cant - (v.comprar.second + v.vender.second);
-    int comerciado1 = cant - (v1.comprar.second + v1.vender.second);
+    int comerciado = cant - (B.compra.second + B.vende.second);
+    int comerciado1 = cant - (B1.compra.second + B1.vende.second);
 
     if (comerciado < comerciado1 or (comerciado == comerciado1 and p_nodo > p_nodo1)) {
         l = l1;
-        v = v1;
+        B = B1;
         p_nodo = p_nodo1;
     }
 }
