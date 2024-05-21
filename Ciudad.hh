@@ -111,5 +111,7 @@ public:
         \post Se escribirá el peso y el volumen total de los productos almacenados.
     */
     void escribir_pv_total() const;
+
+    int consultar_sobra(int id_prod) const;
 };
 #endif

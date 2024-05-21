@@ -50,12 +50,17 @@ private:
         Se calculará la ruta que debe seguir el barco para comprar y vender el mayor número posible de productos.
     */
 
-    struct viaje {
-        map<string, Ciudad>::iterator it;
+    struct Velero {
+        pair<int, int> compra;
+        pair<int, int> vende;
+    };
+
+    struct Viaje {
+        string ciudad;
         int b_compra;
         int b_vende;
     };
-    void calcular_ruta(Barco& b, const BinTree<string>& t, vector<viaje>& l, int& p_sold_out, int& p_nodo, bool& vende);
+    void calcular_ruta(Velero& v, const BinTree<string>& t, list<Viaje>& l, int& p_sold_out, int& p_nodo, bool& vende);
 
 public:
     // Constructor

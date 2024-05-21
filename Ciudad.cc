@@ -9,6 +9,9 @@ Ciudad::Ciudad(){
 }
 
 void Ciudad::leer_inventario(const CjtProductos& prod) {
+    inventario.clear();
+    peso_total = 0;
+    volumen_total = 0;
     int n;
     cin >> n;
     for (int i = 0; i < n; ++i) {
@@ -121,4 +124,10 @@ void Ciudad::comerciar(Ciudad& c, const CjtProductos& prod) {
             ++it2;
         }
     }
+}
+
+int Ciudad::consultar_sobra(int id_prod) const{
+    cIt it = inventario.find(id_prod);
+    if (it == inventario.end()) return 0;
+    return it->second.first - it->second.second;
 }
