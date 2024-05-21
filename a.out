@@ -168,6 +168,17 @@ error: no existe la ciudad
 7 1 1
 8 25
 #hv
+          barna
+            |
+        ---- ----
+       |         |
+     berna     burna
+       |
+   ---- ----
+  |         |
+birna     borna
+
+borna comerciado: 1
 1
 #eb
 6 10 2 12
@@ -208,6 +219,17 @@ borna
 288 491
 #mb
 #hacer_viaje
+          darna
+            |
+        ---- ----
+       |         |
+     derna     durna
+       |
+   ---- ----
+  |         |
+dirna     dorna
+
+dirna comerciado: 8
 8
 #eb
 3 10 4 10
@@ -240,6 +262,16 @@ dirna
 8 10 9 10
 dirna
 #hv
+          darna
+            |
+        ---- ----
+       |         |
+     derna     durna
+       |
+   ---- ----
+  |         |
+dirna     dorna
+
 0
 #eb
 8 10 9 10
@@ -266,6 +298,18 @@ dirna
 288 491
 #mb
 #hacer_viaje
+          darna
+            |
+        ---- ----
+       |         |
+     derna     durna
+       |
+   ---- ----
+  |         |
+dirna     dorna
+
+derna comerciado: 10
+durna comerciado: 1
 10
 #escribir_barco
 2 10 6 10

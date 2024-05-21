@@ -1,7 +1,7 @@
 #include "Cuenca.hh"
 
 int main() {
-    uint n;
+    int n;
     cin >> n;
     CjtProductos productos(n);
     Cuenca cuenca;
@@ -26,7 +26,7 @@ int main() {
             cuenca.leer_inventarios(productos);
         }
         else if (instr == "modificar_barco" or instr == "mb") {
-            pair<uint, uint> comprar, vender;
+            pair<int, int> comprar, vender;
             cin >> comprar.first >> comprar.second >> vender.first >> vender.second;
             --comprar.first;
             --vender.first;
@@ -48,7 +48,7 @@ int main() {
             productos.agregar_productos(n);
         }
         else if (instr == "escribir_producto" or instr == "ep") {
-            uint id_prod;
+            int id_prod;
             cin >> id_prod;
             cout << '#' << instr << ' ' << id_prod << endl;
             productos.escribir_producto(--id_prod);
@@ -61,30 +61,30 @@ int main() {
         }
         else if (instr == "poner_prod" or instr == "pp") {
             string id_ciudad;
-            uint id_prod;
-            pair<uint, uint> tengo_necesito;
+            int id_prod;
+            pair<int, int> tengo_necesito;
             cin >> id_ciudad >> id_prod >> tengo_necesito.first >> tengo_necesito.second;
             cout << '#' << instr << ' ' << id_ciudad << ' ' << id_prod << endl;
             cuenca.poner_prod(id_ciudad, --id_prod, tengo_necesito, productos);
         }
         else if (instr == "modificar_prod" or instr == "mp") {
             string id_ciudad;
-            uint id_prod;
-            pair<uint, uint> tengo_necesito;
+            int id_prod;
+            pair<int, int> tengo_necesito;
             cin >> id_ciudad >> id_prod >> tengo_necesito.first >> tengo_necesito.second;
             cout << '#' << instr << ' ' << id_ciudad << ' ' << id_prod << endl;
             cuenca.modificar_prod(id_ciudad, --id_prod, tengo_necesito, productos);
         }
         else if (instr == "quitar_prod" or instr == "qp") {
             string id_ciudad;
-            uint id_prod;
+            int id_prod;
             cin >> id_ciudad >> id_prod;
             cout << '#' << instr << ' ' << id_ciudad << ' ' << id_prod << endl;
             cuenca.quitar_prod(id_ciudad, --id_prod, productos);
         }
         else if (instr == "consultar_prod" or instr == "cp") {
             string id_ciudad;
-            uint id_prod;
+            int id_prod;
             cin >> id_ciudad >> id_prod;
             cout << '#' << instr << ' ' << id_ciudad << ' ' << id_prod << endl;
             cuenca.consultar_prod(id_ciudad, --id_prod, productos);

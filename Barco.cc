@@ -62,10 +62,6 @@ void Barco::viajar(string id_ciudad) {
     viajes.push_back(id_ciudad);
 }
 
-list<string> Barco::consultar_viajes() const{
-    return viajes;
-}
-
 void Barco::eliminar_viajes() {
     viajes.clear();
 }
