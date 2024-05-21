@@ -55,7 +55,7 @@ private:
         int b_compra;
         int b_vende;
     };
-    void calcular_ruta(Barco& b, const BinTree<string>& t, list<viaje>& l, int& p_sold_out, int& p_nodo, bool& vende);
+    void calcular_ruta(Barco& b, const BinTree<string>& t, vector<viaje>& l, int& p_sold_out, int& p_nodo, bool& vende);
 
 public:
     // Constructor

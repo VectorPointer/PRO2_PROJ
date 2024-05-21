@@ -85,7 +85,6 @@ void Ciudad::escribir_pv_total() const{
     cout << peso_total << ' ' << volumen_total << endl;
 }
 
-// Pre: existe el producto en la ciudad
 pair<int, int> Ciudad::tengo_necesito(int id_prod) const{
     cIt it = inventario.find(id_prod);
     if (it == inventario.end()) return {0, 0};
@@ -108,15 +107,15 @@ void Ciudad::comerciar(Ciudad& c, const CjtProductos& prod) {
         else if (it1->first > it2->first) ++it2;
         else {
             int id_prod = it1->first;
+            int sobra = it1->second.first - it1->second.second;
+            int sobra1 = it2->second.first - it2->second.second;
             pair<int, int> peso_volumen = prod.consultar_par(id_prod);
-            int sobra1 = it1->second.first - it1->second.second;
-            int sobra2 = it2->second.first - it2->second.second;
 
             // Uno tiene el otro necesita
-            if (sobra1 * sobra2 < 0) {
-                int cant = min(abs(sobra1), abs(sobra2));
-                comprar_vender(id_prod, (sobra1 < 0)? cant : -cant, peso_volumen);
-                c.comprar_vender(id_prod, (sobra1 > 0)? cant: -cant, peso_volumen);
+            if (sobra * sobra1 < 0) {
+                int cant = min(abs(sobra), abs(sobra1));
+                comprar_vender(id_prod, (sobra < 0)? cant : -cant, peso_volumen);
+                c.comprar_vender(id_prod, (sobra > 0)? cant: -cant, peso_volumen);
             }
             ++it1;
             ++it2;
